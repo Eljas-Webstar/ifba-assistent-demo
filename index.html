@@ -7,7 +7,7 @@
 <title>Kunden-Assistent | Entwurf für IFBA</title>
 <meta name="description" content="Entwurf: Ein WhatsApp-Assistent beantwortet Kundenfragen zu Antrag, Termin und Kosten. Der Closer bekommt nur, was ihn wirklich braucht.">
 <meta property="og:title" content="Kunden-Assistent auf WhatsApp | Entwurf für IFBA">
-<meta property="og:description" content="Der Kunde fragt. Der Assistent antwortet. Der Closer verkauft.">
+<meta property="og:description" content="Entwurf: Kundenfragen zu Antrag, Termin und Kosten per WhatsApp beantworten.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -43,16 +43,16 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.01em;margin:0}
 .pille{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linie);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
 .pille i{width:7px;height:7px;border-radius:50%;background:var(--warn)}
 
-.held{padding:64px 0 28px;text-align:center}
+.held{padding:48px 0 8px}
 .zeile{font:600 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--akzent)}
-.held h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:800;margin:16px auto 18px;max-width:820px}
+.held h1{font-size:clamp(26px,3.2vw,32px);line-height:1.2;font-weight:700;margin:0 0 12px}
 .held h1 span{color:var(--akzent)}
-.held p{font-size:18px;color:var(--ink-2);max-width:600px;margin:0 auto}
-.tipp{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:14px;color:var(--leise)}
+.held p{font-size:17px;color:var(--ink-2);max-width:640px;margin:0}
+.tipp{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--leise)}
 .tipp svg{width:18px;height:18px;stroke:var(--akzent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Demo */
-.demo{display:grid;grid-template-columns:392px 1fr;gap:48px;align-items:start;padding:36px 0 88px}
+.demo{display:grid;grid-template-columns:392px 1fr;gap:48px;align-items:start;padding:32px 0 64px}
 
 /* Telefon */
 .geraet{width:392px;height:820px;border-radius:60px;padding:12px;background:#15181C;box-shadow:var(--schatten),inset 0 0 0 2px #2B3036;position:relative}
@@ -160,10 +160,10 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.01em;margin:0}
 .meldung .knopf svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Abschnitte */
-.abschnitt{padding:84px 0;border-top:1px solid var(--linie)}
-.abschnitt .kopf{max-width:640px;margin-bottom:40px}
-.abschnitt h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;font-weight:800;margin:12px 0 12px}
-.abschnitt .kopf p{color:var(--ink-2);margin:0;font-size:17px}
+.abschnitt{padding:56px 0;border-top:1px solid var(--linie)}
+.abschnitt .kopf{max-width:640px;margin-bottom:24px}
+.abschnitt h2{font-size:22px;line-height:1.25;font-weight:700;margin:0 0 8px}
+.abschnitt .kopf p{color:var(--ink-2);margin:0;font-size:16px}
 
 .fluss{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
 .knoten{border:1px solid var(--linie);border-radius:var(--radius);padding:18px;background:#fff;position:relative}
@@ -206,14 +206,14 @@ footer b{color:var(--ink);font-weight:600}
 @media (max-width:640px){
   .wrap{padding:0 16px}
   .leiste .ziel{display:none}
-  .held{padding:44px 0 12px}
-  .held p{font-size:17px}
+  .held{padding:32px 0 4px}
+  .held p{font-size:16px}
   .geraet{width:100%;max-width:392px;height:auto;aspect-ratio:392/820;border-radius:52px;padding:10px}
   .bildschirm{border-radius:42px}
   .fluss{grid-template-columns:1fr}
   .knoten:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translateX(-50%) rotate(135deg)}
   .knoten:nth-child(2)::after{display:block}
-  .abschnitt{padding:64px 0}
+  .abschnitt{padding:44px 0}
 }
 @media (max-width:360px){
   .geraet{padding:8px;border-radius:46px}
@@ -249,10 +249,9 @@ footer b{color:var(--ink);font-weight:600}
 
 <header class="held">
   <div class="wrap">
-    <div class="zeile">WhatsApp · Claude · IFBA-Portal</div>
-    <h1>Der Kunde fragt. Der Assistent antwortet. <span>Der Closer verkauft.</span></h1>
-    <p>Fragen zu Antrag, Termin und Kosten beantwortet der Assistent sofort aus den Falldaten. Alles, was Beratung braucht, landet mit Zusammenfassung beim Closer.</p>
-    <div class="tipp"><svg><use href="#i-hand"/></svg>Im Handy antippen oder selbst eine Frage schreiben</div>
+    <h1>Kunden-Assistent auf WhatsApp</h1>
+    <p>Ein erster Entwurf, wie Kunden ihre Fragen zu Antrag, Termin und Kosten direkt per WhatsApp klären können. Was Beratung braucht, geht mit einer kurzen Zusammenfassung an den Closer.</p>
+    <div class="tipp"><svg><use href="#i-hand"/></svg>Zum Ausprobieren im Handy auf eine Frage tippen oder selbst etwas schreiben.</div>
   </div>
 </header>
 
@@ -291,7 +290,7 @@ footer b{color:var(--ink);font-weight:600}
       <h2>Was im Hintergrund passiert</h2>
       <button class="neu-start" id="neustart" type="button">Neu starten</button>
     </div>
-    <p class="klein">Jede Nachricht live: erkannt, nachgeschlagen, geprüft, beantwortet.</p>
+    <p class="klein">Zu jeder Nachricht sieht man hier, was erkannt, nachgeschlagen und geantwortet wurde.</p>
     <div class="protokoll">
       <div class="protokoll-kopf"><span id="pk-titel">fall IF-2026-1184</span><span class="live"><i></i>live</span></div>
       <ol class="schrittliste" id="schritte"><li class="leer">Warte auf die erste Nachricht ...</li></ol>
@@ -313,8 +312,7 @@ footer b{color:var(--ink);font-weight:600}
 <section class="abschnitt">
   <div class="wrap">
     <div class="kopf">
-      <div class="zeile">Aufbau</div>
-      <h2>Vier Bausteine, ein klarer Weg</h2>
+      <h2>So ist es aufgebaut</h2>
       <p>Der Assistent liest nur, was er für die Antwort braucht. Schreiben darf er genau eine Sache: die Übergabe an den Closer.</p>
     </div>
     <div class="fluss">
@@ -331,8 +329,7 @@ footer b{color:var(--ink);font-weight:600}
 <section class="abschnitt">
   <div class="wrap">
     <div class="kopf">
-      <div class="zeile">Leitplanken</div>
-      <h2>Antwortet nur, was sicher stimmt</h2>
+      <h2>Was er macht und was nicht</h2>
     </div>
     <div class="karten">
       <div class="karte">
@@ -357,8 +354,7 @@ footer b{color:var(--ink);font-weight:600}
 <section class="abschnitt">
   <div class="wrap">
     <div class="kopf">
-      <div class="zeile">Start</div>
-      <h2>Klein anfangen, dann messen</h2>
+      <h2>Wie man starten könnte</h2>
     </div>
     <div class="pilot">
       <div><h3>Ein Gebiet</h3><p>Pilot mit einem Closer und seinen laufenden Fällen.</p></div>
