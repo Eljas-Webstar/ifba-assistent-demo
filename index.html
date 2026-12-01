@@ -4,271 +4,573 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Kunden-Assistent für Closer | Entwurf</title>
+<title>Kunden-Assistent | Entwurf für IFBA</title>
+<meta name="description" content="Entwurf: Ein WhatsApp-Assistent beantwortet Kundenfragen zu Antrag, Termin und Kosten. Der Closer bekommt nur, was ihn wirklich braucht.">
+<meta property="og:title" content="Kunden-Assistent auf WhatsApp | Entwurf für IFBA">
+<meta property="og:description" content="Der Kunde fragt. Der Assistent antwortet. Der Closer verkauft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#FFFFFF;
   --ink:#0E1B2A;
-  --leise:#5A6573;
-  --linie:#E3E7EC;
-  --tint:#F5F7FA;
+  --ink-2:#3D4A59;
+  --leise:#6B7785;
+  --linie:#E4E8ED;
+  --flaeche:#F6F8FA;
   --akzent:#0B5FA5;
   --akzent-dunkel:#084A80;
   --ok:#0F7355;
   --warn:#D25A00;
-  --chat-bg:#EFEAE2;
-  --blase-kunde:#DCF3D9;
-  --blase-bot:#FFFFFF;
   --radius:10px;
-  --schatten:0 14px 36px rgba(14,27,42,.10);
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --schatten:0 24px 60px rgba(14,27,42,.14),0 4px 14px rgba(14,27,42,.06);
+  --head:"Archivo",-apple-system,"Segoe UI",sans-serif;
+  --sans:"Public Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ios:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
-.wrap{max-width:940px;margin:0 auto;padding:0 16px}
-.hinweis{background:#FFF3C4;color:#5C4500;text-align:center;font-size:13px;font-weight:600;padding:7px 16px}
-header{padding:36px 0 8px}
-.marke{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--akzent)}
-h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
-.unter{color:var(--leise);margin:0;max-width:620px}
-.raster{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start;padding:28px 0 48px}
-h2{font-size:19px;margin:0 0 12px}
-.block{border:1px solid var(--linie);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px}
-.block ul{margin:0;padding:0;list-style:none}
-.block li{display:flex;gap:10px;padding:5px 0}
-.block li svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--akzent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.block.nein li svg{stroke:var(--warn)}
-.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.zahl{background:var(--tint);border-radius:var(--radius);padding:14px}
-.zahl b{display:block;font-size:22px;font-variant-numeric:tabular-nums;color:var(--akzent)}
-.zahl span{font-size:13.5px;color:var(--leise)}
-.randkasten{border-left:4px solid var(--akzent);background:var(--tint);padding:12px 16px;border-radius:0 var(--radius) var(--radius) 0;font-size:15px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.01em;margin:0}
+
+/* Kopf */
+.leiste{border-bottom:1px solid var(--linie)}
+.leiste .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:14px;color:var(--leise)}
+.leiste b{color:var(--ink);font-family:var(--head);font-weight:700;letter-spacing:.01em}
+.pille{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linie);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.pille i{width:7px;height:7px;border-radius:50%;background:var(--warn)}
+
+.held{padding:64px 0 28px;text-align:center}
+.zeile{font:600 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--akzent)}
+.held h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:800;margin:16px auto 18px;max-width:820px}
+.held h1 span{color:var(--akzent)}
+.held p{font-size:18px;color:var(--ink-2);max-width:600px;margin:0 auto}
+.tipp{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:14px;color:var(--leise)}
+.tipp svg{width:18px;height:18px;stroke:var(--akzent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Demo */
+.demo{display:grid;grid-template-columns:392px 1fr;gap:48px;align-items:start;padding:36px 0 88px}
 
 /* Telefon */
-.telefon{border:10px solid #1A2230;border-radius:34px;overflow:hidden;box-shadow:var(--schatten);background:var(--chat-bg);position:sticky;top:16px}
-.chat-kopf{background:#1F5C4A;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
-.avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:#1F5C4A;display:grid;place-items:center;font-weight:800;font-size:13px}
-.chat-kopf b{display:block;font-size:15px}
-.chat-kopf small{opacity:.8;font-size:12px}
-.verlauf{height:430px;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:8px}
-.blase{max-width:85%;padding:8px 11px 6px;border-radius:9px;font-size:14.5px;line-height:1.42;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-line}
-.blase.kunde{align-self:flex-end;background:var(--blase-kunde)}
-.blase.bot{align-self:flex-start;background:var(--blase-bot)}
-.blase time{display:block;text-align:right;font-size:11px;color:var(--leise);margin-top:2px}
-.blase .status{display:flex;flex-direction:column;gap:3px;margin:6px 0 2px;font-size:13.5px}
-.blase .status span{display:flex;gap:6px;align-items:center}
-.blase .status i{width:9px;height:9px;border-radius:50%;background:#C6CDD5;flex:none}
-.blase .status .fertig i{background:var(--ok)}
-.blase .status .jetzt{font-weight:700}
-.blase .status .jetzt i{background:var(--warn)}
-.tippt{align-self:flex-start;background:#fff;border-radius:9px;padding:9px 12px;font-size:13px;color:var(--leise)}
-.datum{align-self:center;background:#E1F0F7;color:#3B4A57;font-size:12px;border-radius:7px;padding:3px 10px}
-.fragen{background:#F7F7F7;border-top:1px solid #DDD;padding:10px;display:flex;flex-wrap:wrap;gap:6px}
-.fragen button{font:inherit;font-size:14px;min-height:48px;padding:6px 12px;border-radius:var(--radius);border:1px solid #CFD6DD;background:#fff;color:var(--ink);cursor:pointer;flex:1 1 calc(50% - 6px)}
-.fragen button:hover{border-color:var(--akzent);color:var(--akzent)}
-.fragen button:disabled{opacity:.45;cursor:default}
-.fragen .neu{flex-basis:100%;background:transparent;border-style:dashed;color:var(--leise);min-height:40px}
+.geraet{width:392px;height:820px;border-radius:60px;padding:12px;background:#15181C;box-shadow:var(--schatten),inset 0 0 0 2px #2B3036;position:relative}
+.geraet::before{content:"";position:absolute;right:-3px;top:180px;width:3px;height:90px;border-radius:0 3px 3px 0;background:#2B3036}
+.bildschirm{width:100%;height:100%;border-radius:48px;overflow:hidden;background:#EFE7DD;position:relative;display:flex;flex-direction:column;font-family:var(--ios)}
+.insel{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:5}
+.status{height:54px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 38px;font-weight:600;font-size:16px;background:#F7F7F7;color:#000}
+.status .sym{display:flex;gap:6px;align-items:center}
+.status svg{height:12px;fill:#000}
+.chatkopf{flex:none;display:flex;align-items:center;gap:10px;padding:6px 14px 9px 8px;background:#F7F7F7;border-bottom:.5px solid #D1D1D6}
+.chatkopf .zurueck{width:26px;height:26px;stroke:#007AFF;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--akzent);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--head);letter-spacing:.02em;flex:none}
+.chatkopf .name{flex:1;min-width:0;line-height:1.2}
+.chatkopf .name b{display:block;font-size:16px;font-weight:600;color:#000}
+.chatkopf .name small{font-size:12.5px;color:#8E8E93}
+.chatkopf .icons{display:flex;gap:20px}
+.chatkopf .icons svg{width:23px;height:23px;stroke:#007AFF;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-/* Closer-Ansicht */
-.closer{margin-top:16px;border:1px solid var(--linie);border-radius:var(--radius);overflow:hidden;display:none}
-.closer.da{display:block}
-.closer-kopf{background:var(--akzent);color:#fff;padding:10px 14px;font-weight:700;font-size:14.5px}
-.closer-inhalt{padding:12px 14px;font-size:14.5px}
-.closer-inhalt dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:4px 10px}
-.closer-inhalt dt{color:var(--leise)}
-.closer-inhalt dd{margin:0}
-.closer-knopf{display:block;margin-top:12px;text-align:center;background:var(--akzent);color:#fff;border-radius:var(--radius);min-height:48px;line-height:48px;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
+.verlauf{flex:1;min-height:0;overflow-y:auto;padding:10px 12px 14px;display:flex;flex-direction:column;gap:3px;scroll-behavior:smooth;
+  background-color:#EFE7DD;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C9BBA8' stroke-width='1.4' stroke-linecap='round' opacity='.45'%3E%3Ccircle cx='18' cy='20' r='6'/%3E%3Cpath d='M70 14l6 6-6 6-6-6z'/%3E%3Cpath d='M100 52c0-4 6-4 6 0 0 4-6 7-6 7s-6-3-6-7c0-4 6-4 6 0'/%3E%3Cpath d='M28 70h12M34 64v12'/%3E%3Crect x='62' y='84' width='14' height='10' rx='2'/%3E%3Cpath d='M12 104q6-8 12 0t12 0'/%3E%3Ccircle cx='104' cy='100' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  scrollbar-width:none}
+.verlauf::-webkit-scrollbar{display:none}
+.tag{align-self:center;background:#FFFFFFE6;color:#54656F;font-size:12.5px;font-weight:500;border-radius:8px;padding:5px 12px;margin:6px 0 8px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.hinweis-sys{align-self:center;max-width:86%;text-align:center;background:#FFF5C4;color:#54656F;font-size:12px;line-height:1.4;border-radius:8px;padding:6px 10px;margin-bottom:8px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
 
-footer{border-top:1px solid var(--linie);padding:18px 0 40px;color:var(--leise);font-size:13.5px}
+.blase{position:relative;max-width:82%;padding:6px 8px 8px 9px;font-size:15.5px;line-height:1.36;color:#111B21;border-radius:9px;box-shadow:0 1px .5px rgba(11,20,26,.13);margin-top:6px;animation:rein .22s ease-out both;word-wrap:break-word;display:flow-root}
+.blase.folge{margin-top:2px}
+.blase.ein{align-self:flex-start;background:#fff;border-top-left-radius:0}
+.blase.aus{align-self:flex-end;background:#D9FDD3;border-top-right-radius:0}
+.blase.folge.ein{border-top-left-radius:9px}
+.blase.folge.aus{border-top-right-radius:9px}
+.blase.ein:not(.folge)::before,.blase.aus:not(.folge)::before{content:"";position:absolute;top:0;width:9px;height:13px}
+.blase.ein:not(.folge)::before{left:-8px;background:#fff;clip-path:polygon(100% 0,0 0,100% 100%)}
+.blase.aus:not(.folge)::before{right:-8px;background:#D9FDD3;clip-path:polygon(0 0,100% 0,0 100%)}
+.blase .txt{white-space:pre-line}
+.blase .meta{float:right;position:relative;top:5px;display:inline-flex;align-items:center;gap:3px;margin:0 0 0 12px;font-size:11px;color:#667781;line-height:1}
+.blase .meta svg{width:16px;height:11px;fill:none;stroke:#8696A0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.blase .meta.gelesen svg{stroke:#53BDEB}
+.blase b{font-weight:600}
+.schritte{margin:8px 0 2px;padding:9px 10px;border-radius:7px;background:#F5F6F6;font-size:14px;display:grid;gap:5px}
+.schritte span{display:flex;align-items:center;gap:8px;color:#54656F}
+.schritte i{width:10px;height:10px;border-radius:50%;border:2px solid #C4CBD1;flex:none}
+.schritte .fertig{color:#111B21}
+.schritte .fertig i{background:var(--ok);border-color:var(--ok)}
+.schritte .jetzt{color:#111B21;font-weight:600}
+.schritte .jetzt i{border-color:var(--warn);background:#fff;box-shadow:inset 0 0 0 2px var(--warn)}
+.antworten{align-self:flex-start;width:82%;display:grid;gap:2px;margin-top:2px;animation:rein .22s ease-out both}
+.antworten button{font:500 15px/1 var(--ios);color:#027EB5;background:#fff;border:0;border-radius:9px;min-height:42px;cursor:pointer;box-shadow:0 1px .5px rgba(11,20,26,.13);display:flex;align-items:center;justify-content:center;gap:7px}
+.antworten button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.antworten button:hover:not(:disabled){background:#F5FBFF}
+.antworten button:disabled{color:#9FB3BF;cursor:default}
+.tippt{align-self:flex-start;background:#fff;border-radius:9px;border-top-left-radius:0;padding:11px 13px;margin-top:6px;display:flex;gap:4px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.tippt i{width:7px;height:7px;border-radius:50%;background:#A6B0B7;animation:hopp 1.1s infinite}
+.tippt i:nth-child(2){animation-delay:.15s}.tippt i:nth-child(3){animation-delay:.3s}
+@keyframes hopp{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-4px);opacity:1}}
+@keyframes rein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-@media (max-width:640px){
-  h1{font-size:25px}
-  .raster{grid-template-columns:1fr;gap:24px}
-  .telefon{position:static;order:-1}
-  .demo{order:-1}
-  .zahlen{grid-template-columns:1fr 1fr 1fr}
-  .zahl b{font-size:19px}
+.eingabe{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px 30px;background:#F7F7F7;border-top:.5px solid #D1D1D6}
+.eingabe .plus{width:26px;height:26px;stroke:#007AFF;fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.eingabe input{flex:1;min-width:0;height:36px;border:.5px solid #D1D1D6;border-radius:18px;padding:0 14px;font:16px var(--ios);background:#fff;color:#000;outline:none}
+.eingabe input:focus{border-color:#8E8E93}
+.senden{width:36px;height:36px;border-radius:50%;border:0;background:#1DAA61;display:grid;place-items:center;cursor:pointer;flex:none}
+.senden svg{width:17px;height:17px;fill:#fff;margin-left:2px}
+.senden:disabled{background:#B9C3C9;cursor:default}
+
+/* Hintergrund-Ansicht */
+.kulisse{position:sticky;top:24px}
+.kulisse-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:6px}
+.kulisse h2{font-size:22px}
+.kulisse .klein{font-size:14px;color:var(--leise);margin:0 0 18px}
+.neu-start{white-space:nowrap;font:600 14px var(--sans);color:var(--akzent);background:none;border:0;cursor:pointer;padding:8px 0;min-height:40px}
+.neu-start:hover{color:var(--akzent-dunkel);text-decoration:underline}
+.protokoll{border:1px solid var(--linie);border-radius:var(--radius);background:var(--flaeche);overflow:hidden}
+.protokoll-kopf{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--linie);background:#fff;font:500 13px/1 var(--mono);color:var(--leise)}
+.protokoll-kopf .live{display:inline-flex;align-items:center;gap:7px;color:var(--ok)}
+.protokoll-kopf .live i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(15,115,85,.5);animation:puls 1.8s infinite}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(15,115,85,.45)}70%{box-shadow:0 0 0 8px rgba(15,115,85,0)}100%{box-shadow:0 0 0 0 rgba(15,115,85,0)}}
+.schrittliste{list-style:none;margin:0;padding:8px 16px 14px;min-height:340px}
+.schrittliste li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--linie);animation:rein .25s ease-out both}
+.schrittliste li:last-child{border-bottom:0}
+.schrittliste .punkt{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;margin-top:1px}
+.schrittliste .punkt svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.p-ein .punkt{background:var(--ink-2)}
+.p-werkzeug .punkt{background:var(--akzent)}
+.p-regel .punkt{background:var(--warn)}
+.p-antwort .punkt{background:var(--ok)}
+.schrittliste .titel{font-weight:600;font-size:15px;line-height:1.35}
+.schrittliste .titel code{font:500 13.5px var(--mono);color:var(--akzent);background:#E8F1FA;border-radius:4px;padding:1px 5px}
+.schrittliste .info{font-size:14px;color:var(--leise);margin-top:2px}
+.schrittliste pre{margin:8px 0 0;padding:10px 12px;background:#fff;border:1px solid var(--linie);border-radius:8px;font:12.5px/1.55 var(--mono);color:var(--ink-2);overflow-x:auto;white-space:pre}
+.schrittliste pre .k{color:var(--akzent-dunkel)}
+.schrittliste pre .s{color:var(--ok)}
+.leer{color:var(--leise);font-size:14.5px;padding:18px 0}
+
+.meldung{margin-top:16px;border:1px solid var(--linie);border-left:4px solid var(--warn);border-radius:var(--radius);background:#fff;padding:14px 16px;animation:rein .3s ease-out both;display:none}
+.meldung.da{display:block}
+.meldung .oben{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--leise);margin-bottom:6px}
+.meldung .oben b{color:var(--warn);font-weight:600}
+.meldung h3{font-size:17px;margin-bottom:8px}
+.meldung dl{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;margin:0;font-size:14.5px}
+.meldung dt{color:var(--leise)}
+.meldung dd{margin:0}
+.meldung .knopf{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:var(--radius);background:var(--akzent);color:#fff;font-weight:600;text-decoration:none}
+.meldung .knopf svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Abschnitte */
+.abschnitt{padding:84px 0;border-top:1px solid var(--linie)}
+.abschnitt .kopf{max-width:640px;margin-bottom:40px}
+.abschnitt h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;font-weight:800;margin:12px 0 12px}
+.abschnitt .kopf p{color:var(--ink-2);margin:0;font-size:17px}
+
+.fluss{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.knoten{border:1px solid var(--linie);border-radius:var(--radius);padding:18px;background:#fff;position:relative}
+.knoten:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2px solid var(--akzent);border-right:2px solid var(--akzent);transform:translateY(-50%) rotate(45deg);z-index:2;background:transparent}
+.knoten .nr{font:500 12px var(--mono);color:var(--leise)}
+.knoten h3{font-size:17px;margin:6px 0 6px}
+.knoten p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.knoten.hervor{border-color:var(--akzent);box-shadow:0 0 0 3px #E8F1FA}
+.werkzeuge{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--leise)}
+.werkzeuge code{font:500 13px var(--mono);color:var(--akzent-dunkel);background:#E8F1FA;border-radius:6px;padding:5px 9px}
+.abzweig{margin-top:14px;display:flex;align-items:center;gap:12px;border:1px dashed #E9B98F;background:#FFF8F2;border-radius:var(--radius);padding:14px 18px;font-size:15px}
+.abzweig svg{width:22px;height:22px;stroke:var(--warn);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.karten{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.karte{border:1px solid var(--linie);border-radius:var(--radius);padding:22px}
+.karte .ico{width:40px;height:40px;border-radius:var(--radius);display:grid;place-items:center;background:#E8F1FA;margin-bottom:14px}
+.karte .ico svg{width:21px;height:21px;stroke:var(--akzent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.karte h3{font-size:18px;margin-bottom:10px}
+.karte ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px;color:var(--ink-2)}
+.karte li{display:flex;gap:9px}
+.karte li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--akzent);margin-top:9px;flex:none}
+
+.pilot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.pilot div{background:var(--flaeche);border-radius:var(--radius);padding:22px}
+.pilot div::before{counter-increment:s;content:"0" counter(s);font:500 13px var(--mono);color:var(--akzent)}
+.pilot h3{font-size:18px;margin:8px 0 8px}
+.pilot p{margin:0;font-size:15px;color:var(--ink-2)}
+
+footer{border-top:1px solid var(--linie);padding:28px 0 48px;font-size:14px;color:var(--leise)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:var(--ink);font-weight:600}
+
+@media (max-width:960px){
+  .demo{grid-template-columns:1fr;justify-items:center;gap:40px}
+  .kulisse{position:static;width:100%;max-width:560px}
+  .fluss{grid-template-columns:1fr 1fr}
+  .knoten:nth-child(2)::after{display:none}
+  .karten,.pilot{grid-template-columns:1fr}
 }
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .leiste .ziel{display:none}
+  .held{padding:44px 0 12px}
+  .held p{font-size:17px}
+  .geraet{width:100%;max-width:392px;height:auto;aspect-ratio:392/820;border-radius:52px;padding:10px}
+  .bildschirm{border-radius:42px}
+  .fluss{grid-template-columns:1fr}
+  .knoten:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translateX(-50%) rotate(135deg)}
+  .knoten:nth-child(2)::after{display:block}
+  .abschnitt{padding:64px 0}
+}
+@media (max-width:360px){
+  .geraet{padding:8px;border-radius:46px}
+  .bildschirm{border-radius:38px}
+  .status{padding:6px 22px 0 30px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="hinweis">Entwurf zur Ansicht. Alle Namen und Daten sind Beispiele.</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-ja" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-weiter" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ein" viewBox="0 0 24 24"><path d="M4 12h12M11 6l6 6-6 6"/><path d="M20 5v14"/></symbol>
+  <symbol id="i-werkzeug" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></symbol>
+  <symbol id="i-regel" viewBox="0 0 24 24"><path d="M12 4l8 4v5c0 4-3.5 6.5-8 7-4.5-.5-8-3-8-7V8z"/><path d="M12 9v4M12 16.5v.01"/></symbol>
+  <symbol id="i-antwort" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.4 18.7z"/></symbol>
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-weiter" viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v6M16 9.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-7 7-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 0 1 2.6-1.5L7 13"/></symbol>
+  <symbol id="i-blitz" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol>
+  <symbol id="i-haken2" viewBox="0 0 18 12"><path d="M1 6.5l3.2 3.2L10.5 2.5M6.5 9.7l1 0L15.5 2.5"/></symbol>
 </svg>
 
-<header>
+<div class="leiste">
   <div class="wrap">
-    <div class="marke">IFBA · Entwurf</div>
-    <h1>Kunden-Assistent auf WhatsApp</h1>
-    <p class="unter">Kunden fragen nach dem Stand, dem Termin oder den Kosten. Der Assistent antwortet sofort. Der Closer bekommt nur noch die Fragen, die wirklich ihn brauchen.</p>
+    <span><b>Kunden-Assistent</b><span class="ziel"> · Entwurf für IFBA</span></span>
+    <span class="pille"><i></i>Demo mit Beispieldaten</span>
+  </div>
+</div>
+
+<header class="held">
+  <div class="wrap">
+    <div class="zeile">WhatsApp · Claude · IFBA-Portal</div>
+    <h1>Der Kunde fragt. Der Assistent antwortet. <span>Der Closer verkauft.</span></h1>
+    <p>Fragen zu Antrag, Termin und Kosten beantwortet der Assistent sofort aus den Falldaten. Alles, was Beratung braucht, landet mit Zusammenfassung beim Closer.</p>
+    <div class="tipp"><svg><use href="#i-hand"/></svg>Im Handy antippen oder selbst eine Frage schreiben</div>
   </div>
 </header>
 
-<main class="wrap raster">
-  <div>
-    <div class="zahlen">
-      <div class="zahl"><b>Sofort</b><span>Antwort, auch abends</span></div>
-      <div class="zahl"><b>24/7</b><span>erreichbar</span></div>
-      <div class="zahl"><b>Weniger</b><span>Chats für den Closer</span></div>
-    </div>
-
-    <div class="block">
-      <h2>Was der Assistent beantwortet</h2>
-      <ul>
-        <li><svg><use href="#i-ja"/></svg>Stand des Antrags bei der Pflegekasse</li>
-        <li><svg><use href="#i-ja"/></svg>Termin des Applikateurs, Vorbereitung</li>
-        <li><svg><use href="#i-ja"/></svg>Kosten laut Kostenvoranschlag, Ablauf der Rechnung</li>
-      </ul>
-    </div>
-
-    <div class="block nein">
-      <h2>Was er an den Closer weitergibt</h2>
-      <ul>
-        <li><svg><use href="#i-weiter"/></svg>Pflegegrad, Gesundheit, Beratung</li>
-        <li><svg><use href="#i-weiter"/></svg>Terminänderungen, Beschwerden</li>
-        <li><svg><use href="#i-weiter"/></svg>Alles, was nicht in den Falldaten steht</li>
-      </ul>
-    </div>
-
-    <div class="block">
-      <h2>So läuft es</h2>
-      <ul>
-        <li><svg><use href="#i-ja"/></svg>Kunde stimmt beim Beratungstermin zu und bekommt die Nummer</li>
-        <li><svg><use href="#i-ja"/></svg>Assistent liest Status und Termine aus dem CRM</li>
-        <li><svg><use href="#i-ja"/></svg>Übergabe an den Closer mit fertiger Zusammenfassung</li>
-      </ul>
-    </div>
-
-    <div class="randkasten">
-      Offizieller Zugang über die WhatsApp Business Plattform, Server in der EU, Vertrag zur Auftragsverarbeitung. Der Assistent schreibt nur Kunden, die selbst geschrieben oder zugestimmt haben.
-    </div>
-  </div>
-
-  <div class="demo">
-    <div class="telefon" aria-label="Beispiel-Chat">
-      <div class="chat-kopf">
+<main class="wrap demo">
+  <div class="geraet" aria-label="Beispiel-Chat auf einem Smartphone">
+    <div class="bildschirm">
+      <div class="insel"></div>
+      <div class="status">
+        <span id="uhr">19:42</span>
+        <span class="sym">
+          <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.5l1.3-1.3A10.6 10.6 0 0 0 8 .4 10.6 10.6 0 0 0 .5 3.4l1.3 1.3A8.8 8.8 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.6 1.4L13 5.9A7 7 0 0 0 8 4a7 7 0 0 0-5 1.9l1.4 1.3c.9-.9 2.2-1.4 3.6-1.4zm0 3.6c.5 0 1 .2 1.3.5L8 11.2 6.7 9.9c.3-.3.8-.5 1.3-.5z"/></svg>
+          <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.8"/><path d="M24 4v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".4"/></svg>
+        </span>
+      </div>
+      <div class="chatkopf">
+        <svg class="zurueck" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
         <div class="avatar">IFBA</div>
-        <div><b>IFBA Kundenservice</b><small>Digitaler Assistent</small></div>
+        <div class="name"><b>IFBA Kundenservice</b><small>Unternehmenskonto</small></div>
+        <div class="icons">
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        </div>
       </div>
       <div class="verlauf" id="verlauf" aria-live="polite"></div>
-      <div class="fragen" id="fragen"></div>
+      <form class="eingabe" id="eingabe" autocomplete="off">
+        <svg class="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <input id="feld" type="text" placeholder="Nachricht" aria-label="Eigene Frage schreiben" maxlength="160">
+        <button class="senden" id="senden" type="submit" aria-label="Senden"><svg viewBox="0 0 24 24"><path d="M3.4 20.4l17.4-7.5c.8-.3.8-1.5 0-1.8L3.4 3.6c-.7-.3-1.4.3-1.2 1L4 11l9 1-9 1-1.8 6.4c-.2.7.5 1.3 1.2 1z"/></svg></button>
+      </form>
     </div>
+  </div>
 
-    <div class="closer" id="closer">
-      <div class="closer-kopf">Nachricht an Closer Herrn Becker</div>
-      <div class="closer-inhalt">
-        <dl>
-          <dt>Kunde</dt><dd>Frau Schulte, Hamm</dd>
-          <dt>Fall</dt><dd>Fliesenverdichtung Bad</dd>
-          <dt>Anliegen</dt><dd id="closer-anliegen"></dd>
-          <dt>Dringend</dt><dd id="closer-frist"></dd>
-        </dl>
-        <a class="closer-knopf" href="#" onclick="return false">Frau Schulte anrufen</a>
+  <aside class="kulisse">
+    <div class="kulisse-kopf">
+      <h2>Was im Hintergrund passiert</h2>
+      <button class="neu-start" id="neustart" type="button">Neu starten</button>
+    </div>
+    <p class="klein">Jede Nachricht live: erkannt, nachgeschlagen, geprüft, beantwortet.</p>
+    <div class="protokoll">
+      <div class="protokoll-kopf"><span id="pk-titel">fall IF-2026-1184</span><span class="live"><i></i>live</span></div>
+      <ol class="schrittliste" id="schritte"><li class="leer">Warte auf die erste Nachricht ...</li></ol>
+    </div>
+    <div class="meldung" id="meldung">
+      <div class="oben"><span>Portal · Benachrichtigung an Closer</span><b id="m-frist"></b></div>
+      <h3 id="m-titel"></h3>
+      <dl>
+        <dt>Kunde</dt><dd>Frau Schulte, Hamm</dd>
+        <dt>Fall</dt><dd>IF-2026-1184 · Fliesenverdichtung</dd>
+        <dt>Anliegen</dt><dd id="m-anliegen"></dd>
+        <dt>Vorschlag</dt><dd id="m-vorschlag"></dd>
+      </dl>
+      <a class="knopf" href="#" onclick="return false"><svg><use href="#i-tel"/></svg>Frau Schulte anrufen</a>
+    </div>
+  </aside>
+</main>
+
+<section class="abschnitt">
+  <div class="wrap">
+    <div class="kopf">
+      <div class="zeile">Aufbau</div>
+      <h2>Vier Bausteine, ein klarer Weg</h2>
+      <p>Der Assistent liest nur, was er für die Antwort braucht. Schreiben darf er genau eine Sache: die Übergabe an den Closer.</p>
+    </div>
+    <div class="fluss">
+      <div class="knoten"><div class="nr">01</div><h3>WhatsApp</h3><p>Offizielle Business Plattform. Kunde schreibt, Nachricht kommt per Webhook.</p></div>
+      <div class="knoten"><div class="nr">02</div><h3>Assistent-Server</h3><p>In der EU. Erkennt den Kunden, prüft Regeln, protokolliert jeden Schritt.</p></div>
+      <div class="knoten hervor"><div class="nr">03</div><h3>Claude</h3><p>Versteht die Frage und ruft nur freigegebene Werkzeuge auf.</p></div>
+      <div class="knoten"><div class="nr">04</div><h3>IFBA-Portal</h3><p>Nur Lesezugriff auf Status, Termine und Kostenvoranschlag.</p></div>
+    </div>
+    <div class="werkzeuge">Werkzeuge: <code>fall_status</code><code>termine</code><code>kostenvoranschlag</code><code>an_closer_uebergeben</code></div>
+    <div class="abzweig"><svg><use href="#i-weiter"/></svg><span><b>Abzweig zum Closer:</b> Pflegegrad, Gesundheit, Beschwerden und alles ohne gesicherte Antwort gehen mit Zusammenfassung ins Portal.</span></div>
+  </div>
+</section>
+
+<section class="abschnitt">
+  <div class="wrap">
+    <div class="kopf">
+      <div class="zeile">Leitplanken</div>
+      <h2>Antwortet nur, was sicher stimmt</h2>
+    </div>
+    <div class="karten">
+      <div class="karte">
+        <div class="ico"><svg><use href="#i-chat"/></svg></div>
+        <h3>Beantwortet</h3>
+        <ul><li>Stand des Antrags bei der Kasse</li><li>Termin und Vorbereitung</li><li>Kosten laut Kostenvoranschlag</li></ul>
+      </div>
+      <div class="karte">
+        <div class="ico"><svg><use href="#i-weiter"/></svg></div>
+        <h3>Gibt weiter</h3>
+        <ul><li>Pflegegrad und Gesundheit</li><li>Beschwerden, Terminänderungen</li><li>Neue Bedarfe, also neue Aufträge</li></ul>
+      </div>
+      <div class="karte">
+        <div class="ico"><svg><use href="#i-schild"/></svg></div>
+        <h3>Schützt</h3>
+        <ul><li>Server und KI in der EU</li><li>Vertrag zur Auftragsverarbeitung</li><li>Kundendaten nicht zum Training</li></ul>
       </div>
     </div>
   </div>
-</main>
+</section>
+
+<section class="abschnitt">
+  <div class="wrap">
+    <div class="kopf">
+      <div class="zeile">Start</div>
+      <h2>Klein anfangen, dann messen</h2>
+    </div>
+    <div class="pilot">
+      <div><h3>Ein Gebiet</h3><p>Pilot mit einem Closer und seinen laufenden Fällen.</p></div>
+      <div><h3>Zwei Wochen messen</h3><p>Anteil selbst beantworteter Fragen, Übergaben, Rückmeldung des Closers.</p></div>
+      <div><h3>Ausrollen</h3><p>Auf alle Gebiete, mit den Regeln aus dem Pilot.</p></div>
+    </div>
+  </div>
+</section>
 
 <footer>
-  <div class="wrap">Entwurf von Terminwerk Websysteme. Beispiel-Chat mit erfundenen Daten, keine echte Verbindung.</div>
+  <div class="wrap">
+    <span><b>Eljakim Penner</b> · Terminwerk Websysteme</span>
+    <span>Entwurf vom 01.12.2026 · Beispieldaten, keine echte Verbindung</span>
+  </div>
 </footer>
 
 <script>
-const szenen = [
-  {
-    frage: "Wie weit ist mein Antrag?",
-    antwort: "Guten Tag Frau Schulte. Ihr Antrag für die Fliesenverdichtung im Bad liegt bei Ihrer Pflegekasse.",
-    status: [
-      ["fertig", "Beratung am 12.11.2026"],
-      ["fertig", "Antrag eingereicht am 18.11.2026"],
-      ["jetzt", "Entscheidung der Kasse, meist innerhalb von 3 Wochen"],
-      ["", "Termin mit dem Applikateur"]
-    ],
-    nachsatz: "Sobald die Kasse antwortet, schreibe ich Ihnen hier."
-  },
-  {
-    frage: "Wann kommt jemand zu mir?",
-    antwort: "Den Termin vereinbaren wir, sobald die Kasse zugestimmt hat. Danach dauert es meist 2 bis 3 Wochen.\n\nDie Arbeit selbst dauert etwa 3 Stunden. Sie müssen dafür nichts umbauen, nur das Bad frei räumen."
-  },
-  {
-    frage: "Was kostet mich das?",
-    antwort: "Laut Ihrem Kostenvoranschlag wird die Fliesenverdichtung vollständig aus dem Zuschuss der Pflegekasse bezahlt. Ihr Eigenanteil: 0 Euro.\n\nSie bekommen nach der Arbeit eine Rechnung von uns und reichen sie bei Ihrer Kasse ein. Wir helfen Ihnen dabei."
-  },
-  {
-    frage: "Mein Mann braucht jetzt auch Hilfe",
-    antwort: "Das bespricht am besten Ihr Berater Herr Becker persönlich mit Ihnen. Ich habe ihm Ihre Nachricht weitergegeben.\n\nEr ruft Sie bis morgen Mittag zurück.",
-    closer: ["Ehemann braucht ebenfalls Hilfe, möglicher Pflegegrad. Neuer Fall.", "Rückruf bis morgen 12 Uhr"]
+(function(){
+  "use strict";
+  var verlauf = document.getElementById("verlauf");
+  var schritte = document.getElementById("schritte");
+  var feld = document.getElementById("feld");
+  var senden = document.getElementById("senden");
+  var meldung = document.getElementById("meldung");
+  var beschaeftigt = false, letzteSeite = null, gefragt = {}, lauf = 0;
+  var minuten = 19 * 60 + 42;
+
+  var WAHL = {
+    status: "Stand meines Antrags",
+    termin: "Wann kommt jemand?",
+    kosten: "Was kostet mich das?",
+    pflege: "Frage zum Pflegegrad"
+  };
+
+  function uhr(){ var h = Math.floor(minuten / 60), m = minuten % 60; return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m; }
+  function tick(){ minuten++; document.getElementById("uhr").textContent = uhr(); }
+  function warte(ms){ var id = lauf; return new Promise(function(r, f){ setTimeout(function(){ id === lauf ? r() : f("abbruch"); }, ms); }); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function runter(){ verlauf.scrollTop = verlauf.scrollHeight; }
+
+  function json(obj){
+    var pre = el("pre");
+    var zeilen = ["{"];
+    var keys = Object.keys(obj);
+    keys.forEach(function(k, i){
+      var v = obj[k];
+      var wert = typeof v === "string" ? '<span class="s">"' + v + '"</span>' : (v === null ? "null" : String(v));
+      zeilen.push('  <span class="k">"' + k + '"</span>: ' + wert + (i < keys.length - 1 ? "," : ""));
+    });
+    zeilen.push("}");
+    pre.innerHTML = zeilen.join("\n");
+    return pre;
   }
-];
 
-const verlauf = document.getElementById("verlauf");
-const fragen = document.getElementById("fragen");
-let uhr = new Date(); uhr.setHours(19, 42, 0, 0);
+  function schritt(art, titelHtml, info, daten){
+    var leer = schritte.querySelector(".leer"); if (leer) leer.remove();
+    var li = el("li", "p-" + art);
+    var p = el("div", "punkt");
+    p.innerHTML = '<svg><use href="#i-' + art + '"/></svg>';
+    var box = el("div");
+    var t = el("div", "titel"); t.innerHTML = titelHtml; box.appendChild(t);
+    if (info) box.appendChild(el("div", "info", info));
+    if (daten) box.appendChild(json(daten));
+    li.appendChild(p); li.appendChild(box);
+    schritte.appendChild(li);
+  }
 
-function zeit(){ uhr = new Date(uhr.getTime() + 60000); return uhr.toTimeString().slice(0,5); }
-function blase(art, text, extra){
-  const b = document.createElement("div");
-  b.className = "blase " + art;
-  b.textContent = text;
-  if (extra) b.appendChild(extra);
-  const t = document.createElement("time"); t.textContent = zeit(); b.appendChild(t);
-  verlauf.appendChild(b); verlauf.scrollTop = verlauf.scrollHeight;
-}
-function statusliste(liste){
-  const s = document.createElement("div"); s.className = "status";
-  liste.forEach(([art, text]) => {
-    const z = document.createElement("span"); if (art) z.className = art;
-    z.appendChild(document.createElement("i")); z.append(text); s.appendChild(z);
+  function blase(seite, text, extra){
+    var b = el("div", "blase " + seite + (letzteSeite === seite ? " folge" : ""));
+    letzteSeite = seite;
+    var t = el("span", "txt"); t.innerHTML = text; b.appendChild(t);
+    if (extra) b.appendChild(extra);
+    var meta = el("span", "meta"); meta.appendChild(document.createTextNode(uhr()));
+    if (seite === "aus"){ meta.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 18 12"><use href="#i-haken2"/></svg>'); }
+    b.appendChild(meta);
+    verlauf.appendChild(b); runter();
+    return meta;
+  }
+
+  function auswahl(){
+    var offen = Object.keys(WAHL).filter(function(k){ return !gefragt[k]; }).slice(0, 3);
+    if (!offen.length) return;
+    letzteSeite = null;
+    var box = el("div", "antworten");
+    offen.forEach(function(k){
+      var b = el("button");
+      b.type = "button";
+      b.innerHTML = '<svg><use href="#i-pfeil"/></svg>' + WAHL[k];
+      b.addEventListener("click", function(){
+        if (beschaeftigt) return;
+        box.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
+        frage(WAHL[k], k);
+      });
+      box.appendChild(b);
+    });
+    verlauf.appendChild(box); runter();
+  }
+
+  function absicht(text){
+    var t = text.toLowerCase();
+    if (/pflegegrad|mann|frau |ehe|gesund|krank|arzt|sturz|beschwer|ärger|unzufrieden|hilfe/.test(t)) return "pflege";
+    if (/kost|preis|zahl|rechnung|euro|eigenanteil|teuer|geld/.test(t)) return "kosten";
+    if (/termin|wann|kommt|applikat|datum|uhrzeit|vorbei/.test(t)) return "termin";
+    if (/antrag|stand|kasse|genehmig|wie weit|bearbeit|status/.test(t)) return "status";
+    if (/^(hallo|hi|guten|moin|servus)/.test(t)) return "gruss";
+    return "unklar";
+  }
+
+  function tippen(){ var d = el("div", "tippt"); d.innerHTML = "<i></i><i></i><i></i>"; verlauf.appendChild(d); runter(); return d; }
+
+  var ANTWORT = {
+    gruss: function(){
+      schritt("regel", "Absicht: Begrüßung", "Kein Werkzeug nötig. Antwort mit Schnellauswahl.");
+      return { text: "Guten Abend Frau Schulte, hier ist der digitale Assistent von IFBA. Ich helfe Ihnen bei Fragen zu Ihrem Antrag, Ihrem Termin und den Kosten." };
+    },
+    status: function(){
+      schritt("werkzeug", "Werkzeug <code>fall_status</code>", "Lesezugriff auf das IFBA-Portal", { fall: "IF-2026-1184", leistung: "Fliesenverdichtung Bad", kasse: "AOK NordWest", eingereicht: "18.11.2026", status: "in_pruefung" });
+      var s = el("div", "schritte");
+      [["fertig","Beratung am 12.11."],["fertig","Antrag eingereicht am 18.11."],["jetzt","Prüfung durch die Kasse"],["","Termin mit dem Applikateur"]].forEach(function(x){
+        var z = el("span", x[0]); z.appendChild(el("i")); z.appendChild(document.createTextNode(x[1])); s.appendChild(z);
+      });
+      return { text: "Ihr Antrag für die <b>Fliesenverdichtung im Bad</b> liegt seit dem 18.11. bei der AOK NordWest zur Prüfung.", extra: s,
+               nach: "Sobald die Kasse entschieden hat, schreibe ich Ihnen hier.",
+               regel: ["Folgenachricht bei Statuswechsel geplant", "Außerhalb des 24-Stunden-Fensters über eine freigegebene Vorlage"] };
+    },
+    termin: function(){
+      schritt("werkzeug", "Werkzeug <code>termine</code>", "Lesezugriff auf das IFBA-Portal", { fall: "IF-2026-1184", applikateur_termin: null, grund: "genehmigung_ausstehend", vorlauf: "2 bis 3 Wochen" });
+      return { text: "Einen Termin gibt es noch nicht, weil die Kasse erst zustimmen muss. Danach kommt unser Applikateur meist innerhalb von <b>2 bis 3 Wochen</b>.\n\nUmbauen müssen Sie nichts. Es reicht, das Bad frei zu räumen." };
+    },
+    kosten: function(){
+      schritt("werkzeug", "Werkzeug <code>kostenvoranschlag</code>", "Lesezugriff auf das IFBA-Portal", { fall: "IF-2026-1184", betrag: "4.150,00 EUR", zuschuss_max: "4.180,00 EUR", eigenanteil: "0,00 EUR" });
+      return { text: "Laut Ihrem Kostenvoranschlag liegt die Fliesenverdichtung bei <b>4.150 Euro</b>. Das ist durch den Zuschuss der Pflegekasse gedeckt, Ihr Eigenanteil beträgt <b>0 Euro</b>.\n\nNach der Arbeit bekommen Sie die Rechnung und reichen sie bei Ihrer Kasse ein. Wir helfen Ihnen dabei." };
+    },
+    pflege: function(text){
+      schritt("regel", "Regel: Pflegegrad und Gesundheit", "Keine Auskunft durch den Assistenten. Übergabe an den Closer.");
+      schritt("werkzeug", "Werkzeug <code>an_closer_uebergeben</code>", "Einziger Schreibzugriff: Meldung ins Portal", { an: "Herr Becker", prioritaet: "hoch", rueckruf_bis: "02.12.2026 12:00", hinweis: "moeglicher_neuer_fall" });
+      return { text: "Das bespricht am besten Ihr Berater <b>Herr Becker</b> persönlich mit Ihnen. Ich habe ihm Ihre Nachricht weitergegeben.\n\nEr ruft Sie bis morgen 12 Uhr zurück.",
+               meldung: ["Rückfrage zum Pflegegrad", "Kundin fragt: „" + text + "“", "Bedarf prüfen, eventuell neuer Fall", "bis morgen 12:00"] };
+    },
+    unklar: function(text){
+      schritt("regel", "Regel: keine gesicherte Antwort", "Die Falldaten beantworten die Frage nicht. Der Assistent rät nicht, er übergibt.");
+      schritt("werkzeug", "Werkzeug <code>an_closer_uebergeben</code>", "Einziger Schreibzugriff: Meldung ins Portal", { an: "Herr Becker", prioritaet: "normal", rueckruf_bis: "02.12.2026 18:00" });
+      return { text: "Darauf möchte ich Ihnen keine ungenaue Antwort geben. Ich habe Ihre Frage an Ihren Berater <b>Herr Becker</b> weitergegeben, er meldet sich bis morgen bei Ihnen.",
+               meldung: ["Offene Kundenfrage", "„" + text + "“", "Kurz zurückrufen", "bis morgen 18:00"] };
+    }
+  };
+
+  function frage(text, schluessel){
+    if (beschaeftigt) return;
+    beschaeftigt = true; senden.disabled = true;
+    var id = lauf;
+    tick();
+    var haken = blase("aus", text.replace(/</g, "&lt;"));
+    var art = schluessel || absicht(text);
+    if (art !== "gruss" && art !== "unklar") gefragt[art] = true;
+    schritte.innerHTML = "";
+    document.getElementById("pk-titel").textContent = "nachricht " + uhr() + " · fall IF-2026-1184";
+
+    warte(250).then(function(){
+      schritt("ein", "Nachricht empfangen", "Webhook der WhatsApp Business Plattform");
+      return warte(450);
+    }).then(function(){
+      haken.classList.add("gelesen");
+      schritt("ein", "Kunde erkannt", "+49 151 •••• 4821 gehört zu Fall IF-2026-1184");
+      return warte(500);
+    }).then(function(){
+      var tp = tippen();
+      var a = ANTWORT[art](text);
+      return warte(1100).then(function(){ return { tp: tp, a: a }; });
+    }).then(function(r){
+      r.tp.remove();
+      blase("ein", r.a.text, r.a.extra);
+      schritt("antwort", "Antwort gesendet", art === "pflege" || art === "unklar" ? "Kunde weiß, wer sich wann meldet" : "Nur Daten aus dem Fall, nichts geschätzt");
+      if (r.a.meldung){
+        document.getElementById("m-titel").textContent = r.a.meldung[0];
+        document.getElementById("m-anliegen").textContent = r.a.meldung[1];
+        document.getElementById("m-vorschlag").textContent = r.a.meldung[2];
+        document.getElementById("m-frist").textContent = r.a.meldung[3];
+        meldung.classList.remove("da"); void meldung.offsetWidth; meldung.classList.add("da");
+      }
+      if (r.a.nach){ return warte(700).then(function(){ blase("ein", r.a.nach); if (r.a.regel) schritt("regel", r.a.regel[0], r.a.regel[1]); }); }
+    }).then(function(){
+      return warte(350);
+    }).then(function(){
+      auswahl();
+      beschaeftigt = false; senden.disabled = false;
+    }).catch(function(){});
+  }
+
+  function start(){
+    lauf++;
+    beschaeftigt = false; senden.disabled = false; letzteSeite = null; gefragt = {};
+    minuten = 19 * 60 + 41; document.getElementById("uhr").textContent = uhr();
+    verlauf.innerHTML = ""; schritte.innerHTML = '<li class="leer">Warte auf die erste Nachricht ...</li>';
+    meldung.classList.remove("da");
+    verlauf.appendChild(el("div", "tag", "Heute"));
+    verlauf.appendChild(el("div", "hinweis-sys", "Frau Schulte hat diese Nummer beim Beratungstermin erhalten und der Nutzung zugestimmt."));
+    var id = lauf;
+    setTimeout(function(){ if (id === lauf) frage("Hallo, ich hätte eine Frage", "gruss"); }, 900);
+  }
+
+  document.getElementById("eingabe").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = feld.value.trim();
+    if (!t || beschaeftigt) return;
+    feld.value = "";
+    verlauf.querySelectorAll(".antworten button").forEach(function(x){ x.disabled = true; });
+    frage(t);
   });
-  return s;
-}
-const warte = ms => new Promise(r => setTimeout(r, ms));
-
-async function spiele(i){
-  const sz = szenen[i];
-  [...fragen.querySelectorAll("button")].forEach(b => b.disabled = true);
-  blase("kunde", sz.frage);
-  await warte(400);
-  const tippt = document.createElement("div"); tippt.className = "tippt"; tippt.textContent = "schreibt ...";
-  verlauf.appendChild(tippt); verlauf.scrollTop = verlauf.scrollHeight;
-  await warte(1100);
-  tippt.remove();
-  blase("bot", sz.antwort, sz.status ? statusliste(sz.status) : null);
-  if (sz.nachsatz){ await warte(500); blase("bot", sz.nachsatz); }
-  if (sz.closer){
-    document.getElementById("closer-anliegen").textContent = sz.closer[0];
-    document.getElementById("closer-frist").textContent = sz.closer[1];
-    document.getElementById("closer").classList.add("da");
-  }
-  gestellt.add(i);
-  knoepfe();
-}
-
-const gestellt = new Set();
-function knoepfe(){
-  fragen.innerHTML = "";
-  szenen.forEach((sz, i) => {
-    if (gestellt.has(i)) return;
-    const b = document.createElement("button"); b.type = "button"; b.textContent = sz.frage;
-    b.onclick = () => spiele(i); fragen.appendChild(b);
-  });
-  if (gestellt.size){
-    const n = document.createElement("button"); n.type = "button"; n.className = "neu"; n.textContent = "Chat neu starten";
-    n.onclick = start; fragen.appendChild(n);
-  }
-}
-function start(){
-  gestellt.clear(); verlauf.innerHTML = "";
-  uhr = new Date(); uhr.setHours(19, 42, 0, 0);
-  document.getElementById("closer").classList.remove("da");
-  const d = document.createElement("div"); d.className = "datum"; d.textContent = "Heute"; verlauf.appendChild(d);
-  blase("bot", "Guten Abend. Hier ist der digitale Assistent von IFBA. Ich beantworte Fragen zu Ihrem Antrag, Ihrem Termin und den Kosten. Tippen Sie unten auf eine Frage.");
-  knoepfe();
-}
-start();
+  document.getElementById("neustart").addEventListener("click", start);
+  start();
+})();
 </script>
 </body>
 </html>
