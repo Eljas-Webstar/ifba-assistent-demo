@@ -346,10 +346,10 @@ footer b{color:var(--ink);font-weight:600}
   var minuten = 19 * 60 + 42;
 
   var WAHL = {
-    status: "Stand meines Antrags",
-    termin: "Wann kommt jemand?",
+    status: "Wie steht mein Antrag?",
+    termin: "Wann kommt jemand vorbei?",
     kosten: "Was kostet mich das?",
-    pflege: "Frage zum Pflegegrad"
+    pflege: "Frage zu meinem Pflegegrad"
   };
 
   function uhr(){ var h = Math.floor(minuten / 60), m = minuten % 60; return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m; }
@@ -431,7 +431,7 @@ footer b{color:var(--ink);font-weight:600}
   var ANTWORT = {
     gruss: function(){
       schritt("regel", "Absicht: Begrüßung", "Kein Werkzeug nötig. Antwort mit Schnellauswahl.");
-      return { text: "Guten Abend Frau Schulte, hier ist der digitale Assistent von IFBA. Ich helfe Ihnen bei Fragen zu Ihrem Antrag, Ihrem Termin und den Kosten." };
+      return { text: "Hallo Frau Schulte, hier ist der digitale Assistent von IFBA. Wie kann ich Ihnen helfen?" };
     },
     status: function(){
       schritt("werkzeug", "Werkzeug <code>fall_status</code>", "Lesezugriff auf das IFBA-Portal", { fall: "IF-2026-1184", leistung: "Fliesenverdichtung Bad", kasse: "AOK NordWest", eingereicht: "18.11.2026", status: "in_pruefung" });
@@ -449,7 +449,7 @@ footer b{color:var(--ink);font-weight:600}
     },
     kosten: function(){
       schritt("werkzeug", "Werkzeug <code>kostenvoranschlag</code>", "Lesezugriff auf das IFBA-Portal", { fall: "IF-2026-1184", betrag: "4.150,00 EUR", zuschuss_max: "4.180,00 EUR", eigenanteil: "0,00 EUR" });
-      return { text: "Laut Ihrem Kostenvoranschlag liegt die Fliesenverdichtung bei <b>4.150 Euro</b>. Das ist durch den Zuschuss der Pflegekasse gedeckt, Ihr Eigenanteil beträgt <b>0 Euro</b>.\n\nNach der Arbeit bekommen Sie die Rechnung und reichen sie bei Ihrer Kasse ein. Wir helfen Ihnen dabei." };
+      return { text: "Laut Ihrem Kostenvoranschlag liegt die Fliesenverdichtung bei <b>4.150 Euro</b>. Das ist durch den Zuschuss der Pflegekasse gedeckt, Ihr Eigenanteil beträgt <b>0 Euro</b>.\n\nNach der Arbeit bekommen Sie die Rechnung und reichen sie bei Ihrer Kasse ein. Wenn dabei etwas unklar ist, schreiben Sie mir einfach." };
     },
     pflege: function(text){
       schritt("regel", "Regel: Pflegegrad und Gesundheit", "Keine Auskunft durch den Assistenten. Übergabe an den Closer.");
