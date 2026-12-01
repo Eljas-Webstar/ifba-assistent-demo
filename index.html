@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Kunden-Assistent für Closer | Entwurf</title>
+<style>
+:root{
+  --bg:#FFFFFF;
+  --ink:#0E1B2A;
+  --leise:#5A6573;
+  --linie:#E3E7EC;
+  --tint:#F5F7FA;
+  --akzent:#0B5FA5;
+  --akzent-dunkel:#084A80;
+  --ok:#0F7355;
+  --warn:#D25A00;
+  --chat-bg:#EFEAE2;
+  --blase-kunde:#DCF3D9;
+  --blase-bot:#FFFFFF;
+  --radius:10px;
+  --schatten:0 14px 36px rgba(14,27,42,.10);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+.hinweis{background:#FFF3C4;color:#5C4500;text-align:center;font-size:13px;font-weight:600;padding:7px 16px}
+header{padding:36px 0 8px}
+.marke{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--akzent)}
+h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
+.unter{color:var(--leise);margin:0;max-width:620px}
+.raster{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start;padding:28px 0 48px}
+h2{font-size:19px;margin:0 0 12px}
+.block{border:1px solid var(--linie);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px}
+.block ul{margin:0;padding:0;list-style:none}
+.block li{display:flex;gap:10px;padding:5px 0}
+.block li svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--akzent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.block.nein li svg{stroke:var(--warn)}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.zahl{background:var(--tint);border-radius:var(--radius);padding:14px}
+.zahl b{display:block;font-size:22px;font-variant-numeric:tabular-nums;color:var(--akzent)}
+.zahl span{font-size:13.5px;color:var(--leise)}
+.randkasten{border-left:4px solid var(--akzent);background:var(--tint);padding:12px 16px;border-radius:0 var(--radius) var(--radius) 0;font-size:15px}
+
+/* Telefon */
+.telefon{border:10px solid #1A2230;border-radius:34px;overflow:hidden;box-shadow:var(--schatten);background:var(--chat-bg);position:sticky;top:16px}
+.chat-kopf{background:#1F5C4A;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:#1F5C4A;display:grid;place-items:center;font-weight:800;font-size:13px}
+.chat-kopf b{display:block;font-size:15px}
+.chat-kopf small{opacity:.8;font-size:12px}
+.verlauf{height:430px;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:8px}
+.blase{max-width:85%;padding:8px 11px 6px;border-radius:9px;font-size:14.5px;line-height:1.42;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-line}
+.blase.kunde{align-self:flex-end;background:var(--blase-kunde)}
+.blase.bot{align-self:flex-start;background:var(--blase-bot)}
+.blase time{display:block;text-align:right;font-size:11px;color:var(--leise);margin-top:2px}
+.blase .status{display:flex;flex-direction:column;gap:3px;margin:6px 0 2px;font-size:13.5px}
+.blase .status span{display:flex;gap:6px;align-items:center}
+.blase .status i{width:9px;height:9px;border-radius:50%;background:#C6CDD5;flex:none}
+.blase .status .fertig i{background:var(--ok)}
+.blase .status .jetzt{font-weight:700}
+.blase .status .jetzt i{background:var(--warn)}
+.tippt{align-self:flex-start;background:#fff;border-radius:9px;padding:9px 12px;font-size:13px;color:var(--leise)}
+.datum{align-self:center;background:#E1F0F7;color:#3B4A57;font-size:12px;border-radius:7px;padding:3px 10px}
+.fragen{background:#F7F7F7;border-top:1px solid #DDD;padding:10px;display:flex;flex-wrap:wrap;gap:6px}
+.fragen button{font:inherit;font-size:14px;min-height:48px;padding:6px 12px;border-radius:var(--radius);border:1px solid #CFD6DD;background:#fff;color:var(--ink);cursor:pointer;flex:1 1 calc(50% - 6px)}
+.fragen button:hover{border-color:var(--akzent);color:var(--akzent)}
+.fragen button:disabled{opacity:.45;cursor:default}
+.fragen .neu{flex-basis:100%;background:transparent;border-style:dashed;color:var(--leise);min-height:40px}
+
+/* Closer-Ansicht */
+.closer{margin-top:16px;border:1px solid var(--linie);border-radius:var(--radius);overflow:hidden;display:none}
+.closer.da{display:block}
+.closer-kopf{background:var(--akzent);color:#fff;padding:10px 14px;font-weight:700;font-size:14.5px}
+.closer-inhalt{padding:12px 14px;font-size:14.5px}
+.closer-inhalt dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:4px 10px}
+.closer-inhalt dt{color:var(--leise)}
+.closer-inhalt dd{margin:0}
+.closer-knopf{display:block;margin-top:12px;text-align:center;background:var(--akzent);color:#fff;border-radius:var(--radius);min-height:48px;line-height:48px;font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
+
+footer{border-top:1px solid var(--linie);padding:18px 0 40px;color:var(--leise);font-size:13.5px}
+
+@media (max-width:640px){
+  h1{font-size:25px}
+  .raster{grid-template-columns:1fr;gap:24px}
+  .telefon{position:static;order:-1}
+  .demo{order:-1}
+  .zahlen{grid-template-columns:1fr 1fr 1fr}
+  .zahl b{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="hinweis">Entwurf zur Ansicht. Alle Namen und Daten sind Beispiele.</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ja" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-weiter" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <div class="marke">IFBA · Entwurf</div>
+    <h1>Kunden-Assistent auf WhatsApp</h1>
+    <p class="unter">Kunden fragen nach dem Stand, dem Termin oder den Kosten. Der Assistent antwortet sofort. Der Closer bekommt nur noch die Fragen, die wirklich ihn brauchen.</p>
+  </div>
+</header>
+
+<main class="wrap raster">
+  <div>
+    <div class="zahlen">
+      <div class="zahl"><b>Sofort</b><span>Antwort, auch abends</span></div>
+      <div class="zahl"><b>24/7</b><span>erreichbar</span></div>
+      <div class="zahl"><b>Weniger</b><span>Chats für den Closer</span></div>
+    </div>
+
+    <div class="block">
+      <h2>Was der Assistent beantwortet</h2>
+      <ul>
+        <li><svg><use href="#i-ja"/></svg>Stand des Antrags bei der Pflegekasse</li>
+        <li><svg><use href="#i-ja"/></svg>Termin des Applikateurs, Vorbereitung</li>
+        <li><svg><use href="#i-ja"/></svg>Kosten laut Kostenvoranschlag, Ablauf der Rechnung</li>
+      </ul>
+    </div>
+
+    <div class="block nein">
+      <h2>Was er an den Closer weitergibt</h2>
+      <ul>
+        <li><svg><use href="#i-weiter"/></svg>Pflegegrad, Gesundheit, Beratung</li>
+        <li><svg><use href="#i-weiter"/></svg>Terminänderungen, Beschwerden</li>
+        <li><svg><use href="#i-weiter"/></svg>Alles, was nicht in den Falldaten steht</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>So läuft es</h2>
+      <ul>
+        <li><svg><use href="#i-ja"/></svg>Kunde stimmt beim Beratungstermin zu und bekommt die Nummer</li>
+        <li><svg><use href="#i-ja"/></svg>Assistent liest Status und Termine aus dem CRM</li>
+        <li><svg><use href="#i-ja"/></svg>Übergabe an den Closer mit fertiger Zusammenfassung</li>
+      </ul>
+    </div>
+
+    <div class="randkasten">
+      Offizieller Zugang über die WhatsApp Business Plattform, Server in der EU, Vertrag zur Auftragsverarbeitung. Der Assistent schreibt nur Kunden, die selbst geschrieben oder zugestimmt haben.
+    </div>
+  </div>
+
+  <div class="demo">
+    <div class="telefon" aria-label="Beispiel-Chat">
+      <div class="chat-kopf">
+        <div class="avatar">IFBA</div>
+        <div><b>IFBA Kundenservice</b><small>Digitaler Assistent</small></div>
+      </div>
+      <div class="verlauf" id="verlauf" aria-live="polite"></div>
+      <div class="fragen" id="fragen"></div>
+    </div>
+
+    <div class="closer" id="closer">
+      <div class="closer-kopf">Nachricht an Closer Herrn Becker</div>
+      <div class="closer-inhalt">
+        <dl>
+          <dt>Kunde</dt><dd>Frau Schulte, Hamm</dd>
+          <dt>Fall</dt><dd>Fliesenverdichtung Bad</dd>
+          <dt>Anliegen</dt><dd id="closer-anliegen"></dd>
+          <dt>Dringend</dt><dd id="closer-frist"></dd>
+        </dl>
+        <a class="closer-knopf" href="#" onclick="return false">Frau Schulte anrufen</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Entwurf von Terminwerk Websysteme. Beispiel-Chat mit erfundenen Daten, keine echte Verbindung.</div>
+</footer>
+
+<script>
+const szenen = [
+  {
+    frage: "Wie weit ist mein Antrag?",
+    antwort: "Guten Tag Frau Schulte. Ihr Antrag für die Fliesenverdichtung im Bad liegt bei Ihrer Pflegekasse.",
+    status: [
+      ["fertig", "Beratung am 12.11.2026"],
+      ["fertig", "Antrag eingereicht am 18.11.2026"],
+      ["jetzt", "Entscheidung der Kasse, meist innerhalb von 3 Wochen"],
+      ["", "Termin mit dem Applikateur"]
+    ],
+    nachsatz: "Sobald die Kasse antwortet, schreibe ich Ihnen hier."
+  },
+  {
+    frage: "Wann kommt jemand zu mir?",
+    antwort: "Den Termin vereinbaren wir, sobald die Kasse zugestimmt hat. Danach dauert es meist 2 bis 3 Wochen.\n\nDie Arbeit selbst dauert etwa 3 Stunden. Sie müssen dafür nichts umbauen, nur das Bad frei räumen."
+  },
+  {
+    frage: "Was kostet mich das?",
+    antwort: "Laut Ihrem Kostenvoranschlag wird die Fliesenverdichtung vollständig aus dem Zuschuss der Pflegekasse bezahlt. Ihr Eigenanteil: 0 Euro.\n\nSie bekommen nach der Arbeit eine Rechnung von uns und reichen sie bei Ihrer Kasse ein. Wir helfen Ihnen dabei."
+  },
+  {
+    frage: "Mein Mann braucht jetzt auch Hilfe",
+    antwort: "Das bespricht am besten Ihr Berater Herr Becker persönlich mit Ihnen. Ich habe ihm Ihre Nachricht weitergegeben.\n\nEr ruft Sie bis morgen Mittag zurück.",
+    closer: ["Ehemann braucht ebenfalls Hilfe, möglicher Pflegegrad. Neuer Fall.", "Rückruf bis morgen 12 Uhr"]
+  }
+];
+
+const verlauf = document.getElementById("verlauf");
+const fragen = document.getElementById("fragen");
+let uhr = new Date(); uhr.setHours(19, 42, 0, 0);
+
+function zeit(){ uhr = new Date(uhr.getTime() + 60000); return uhr.toTimeString().slice(0,5); }
+function blase(art, text, extra){
+  const b = document.createElement("div");
+  b.className = "blase " + art;
+  b.textContent = text;
+  if (extra) b.appendChild(extra);
+  const t = document.createElement("time"); t.textContent = zeit(); b.appendChild(t);
+  verlauf.appendChild(b); verlauf.scrollTop = verlauf.scrollHeight;
+}
+function statusliste(liste){
+  const s = document.createElement("div"); s.className = "status";
+  liste.forEach(([art, text]) => {
+    const z = document.createElement("span"); if (art) z.className = art;
+    z.appendChild(document.createElement("i")); z.append(text); s.appendChild(z);
+  });
+  return s;
+}
+const warte = ms => new Promise(r => setTimeout(r, ms));
+
+async function spiele(i){
+  const sz = szenen[i];
+  [...fragen.querySelectorAll("button")].forEach(b => b.disabled = true);
+  blase("kunde", sz.frage);
+  await warte(400);
+  const tippt = document.createElement("div"); tippt.className = "tippt"; tippt.textContent = "schreibt ...";
+  verlauf.appendChild(tippt); verlauf.scrollTop = verlauf.scrollHeight;
+  await warte(1100);
+  tippt.remove();
+  blase("bot", sz.antwort, sz.status ? statusliste(sz.status) : null);
+  if (sz.nachsatz){ await warte(500); blase("bot", sz.nachsatz); }
+  if (sz.closer){
+    document.getElementById("closer-anliegen").textContent = sz.closer[0];
+    document.getElementById("closer-frist").textContent = sz.closer[1];
+    document.getElementById("closer").classList.add("da");
+  }
+  gestellt.add(i);
+  knoepfe();
+}
+
+const gestellt = new Set();
+function knoepfe(){
+  fragen.innerHTML = "";
+  szenen.forEach((sz, i) => {
+    if (gestellt.has(i)) return;
+    const b = document.createElement("button"); b.type = "button"; b.textContent = sz.frage;
+    b.onclick = () => spiele(i); fragen.appendChild(b);
+  });
+  if (gestellt.size){
+    const n = document.createElement("button"); n.type = "button"; n.className = "neu"; n.textContent = "Chat neu starten";
+    n.onclick = start; fragen.appendChild(n);
+  }
+}
+function start(){
+  gestellt.clear(); verlauf.innerHTML = "";
+  uhr = new Date(); uhr.setHours(19, 42, 0, 0);
+  document.getElementById("closer").classList.remove("da");
+  const d = document.createElement("div"); d.className = "datum"; d.textContent = "Heute"; verlauf.appendChild(d);
+  blase("bot", "Guten Abend. Hier ist der digitale Assistent von IFBA. Ich beantworte Fragen zu Ihrem Antrag, Ihrem Termin und den Kosten. Tippen Sie unten auf eine Frage.");
+  knoepfe();
+}
+start();
+</script>
+</body>
+</html>
