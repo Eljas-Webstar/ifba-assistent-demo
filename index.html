@@ -38,7 +38,10 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.01em;margin:0}
 
 /* Kopf */
 .leiste{border-bottom:1px solid var(--linie)}
-.leiste .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:14px;color:var(--leise)}
+.leiste .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;font-size:14px;color:var(--leise)}
+.leiste .marke{display:flex;align-items:center;gap:12px}
+.leiste .marke img{height:30px;width:auto;display:block}
+.leiste .trenn{width:1px;height:22px;background:var(--linie)}
 .leiste b{color:var(--ink);font-family:var(--head);font-weight:700;letter-spacing:.01em}
 .pille{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linie);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
 .pille i{width:7px;height:7px;border-radius:50%;background:var(--warn)}
@@ -52,10 +55,10 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.01em;margin:0}
 .tipp svg{width:18px;height:18px;stroke:var(--akzent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Demo */
-.demo{display:grid;grid-template-columns:392px 1fr;gap:48px;align-items:start;padding:32px 0 64px}
+.demo{display:grid;grid-template-columns:392px 1fr;gap:48px;align-items:start;padding:28px 0 48px}
 
 /* Telefon */
-.geraet{width:392px;height:820px;border-radius:60px;padding:12px;background:#15181C;box-shadow:var(--schatten),inset 0 0 0 2px #2B3036;position:relative}
+.geraet{width:392px;height:800px;border-radius:60px;padding:12px;background:#15181C;box-shadow:var(--schatten),inset 0 0 0 2px #2B3036;position:relative}
 .geraet::before{content:"";position:absolute;right:-3px;top:180px;width:3px;height:90px;border-radius:0 3px 3px 0;background:#2B3036}
 .bildschirm{width:100%;height:100%;border-radius:48px;overflow:hidden;background:#EFE7DD;position:relative;display:flex;flex-direction:column;font-family:var(--ios)}
 .insel{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:5}
@@ -64,9 +67,10 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.01em;margin:0}
 .status svg{height:12px;fill:#000}
 .chatkopf{flex:none;display:flex;align-items:center;gap:10px;padding:6px 14px 9px 8px;background:#F7F7F7;border-bottom:.5px solid #D1D1D6}
 .chatkopf .zurueck{width:26px;height:26px;stroke:#007AFF;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.avatar{width:38px;height:38px;border-radius:50%;background:var(--akzent);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--head);letter-spacing:.02em;flex:none}
+.avatar{width:38px;height:38px;border-radius:50%;background:#fff;border:.5px solid #D1D1D6;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;display:block}
 .chatkopf .name{flex:1;min-width:0;line-height:1.2}
-.chatkopf .name b{display:block;font-size:16px;font-weight:600;color:#000}
+.chatkopf .name b{display:block;font-size:16px;font-weight:600;color:#000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chatkopf .name small{font-size:12.5px;color:#8E8E93}
 .chatkopf .icons{display:flex;gap:20px}
 .chatkopf .icons svg{width:23px;height:23px;stroke:#007AFF;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -192,6 +196,10 @@ h1,h2,h3{font-family:var(--head);letter-spacing:-.01em;margin:0}
 .pilot h3{font-size:18px;margin:8px 0 8px}
 .pilot p{margin:0;font-size:15px;color:var(--ink-2)}
 
+.fakten{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px;color:var(--ink-2)}
+.fakten li{display:flex;gap:10px}
+.fakten li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--akzent);margin-top:9px;flex:none}
+.fakten b{color:var(--ink);font-weight:600}
 footer{border-top:1px solid var(--linie);padding:28px 0 48px;font-size:14px;color:var(--leise)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer b{color:var(--ink);font-weight:600}
@@ -206,9 +214,11 @@ footer b{color:var(--ink);font-weight:600}
 @media (max-width:640px){
   .wrap{padding:0 16px}
   .leiste .ziel{display:none}
+  .chatkopf .icons{gap:14px}
+  .pille{display:none}
   .held{padding:32px 0 4px}
   .held p{font-size:16px}
-  .geraet{width:100%;max-width:392px;height:auto;aspect-ratio:392/820;border-radius:52px;padding:10px}
+  .geraet{width:100%;max-width:392px;height:auto;aspect-ratio:392/800;border-radius:52px;padding:10px}
   .bildschirm{border-radius:42px}
   .fluss{grid-template-columns:1fr}
   .knoten:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-12px;transform:translateX(-50%) rotate(135deg)}
@@ -242,7 +252,7 @@ footer b{color:var(--ink);font-weight:600}
 
 <div class="leiste">
   <div class="wrap">
-    <span><b>Kunden-Assistent</b><span class="ziel"> · Entwurf für IFBA</span></span>
+    <span class="marke"><img src="data:image/svg+xml;base64,PHN2ZyBpZD0iRWJlbmVfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzNjIuMDQgMTE1LjA3Ij4KICAKICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLnN0MCB7CiAgICAgICAgZmlsbDogI2ZjMDsKICAgICAgfQoKICAgICAgLnN0MSB7CiAgICAgICAgZmlsbDogI2ZmMWQwMDsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGc+CiAgICA8cGF0aCBkPSJNMCw5MS45M2gyLjcxdjIyLjhIMHYtMjIuOFoiLz4KICAgIDxwYXRoIGQ9Ik02LjkzLDk4LjQ2aDIuNjh2Mi40M2MxLjQyLTEuMzksMy40NS0yLjc3LDYuMS0yLjc3LDMuMTEsMCw0LjgxLDEuNzksNC44MSw0Ljg3djExLjc0aC0yLjY1di0xMS4xNWMwLTIuMTYtLjkyLTMuMTctMi45OS0zLjE3LTEuOTQsMC0zLjU3LDEuMDItNS4yNywyLjYydjExLjcxaC0yLjY4di0xNi4yN1oiLz4KICAgIDxwYXRoIGQ9Ik0yMy4yNywxMTIuMjdsMS42LTEuNmMxLjIzLDEuMzIsMi44NywyLjI1LDUuMDgsMi4yNSwyLjUzLDAsMy45MS0uODksMy45MS0yLjU2cy0xLjQyLTIuMjUtNC4xOS0yLjljLTMuNDUtLjgzLTUuODItMS43Ni01LjgyLTQuOSwwLTIuNDYsMi4xNi00LjQ0LDUuNy00LjQ0LDIuODcsMCw0LjcxLjkyLDYuMjIsMi4zNGwtMS4zOSwxLjc2Yy0xLjIzLTEuMTQtMi45LTEuOTQtNC43MS0xLjk0LTIuMzcsMC0zLjMsMS4wNS0zLjMsMi4xOSwwLDEuNTEsMS4yOSwyLjA2LDMuODUsMi42NSwzLjY3Ljg5LDYuMTksMS43OSw2LjE5LDUuMTUsMCwzLjExLTIuOCw0Ljc4LTYuNSw0Ljc4LTIuOTMsMC01LjMzLTEuMTctNi42NS0yLjc3WiIvPgogICAgPHBhdGggZD0iTTQwLjQ2LDExMC43OXYtMTAuMTRoLTIuODN2LTIuMTloMi44M3YtNS43OWgyLjY1djUuNzloNC4yMnYyLjE5aC00LjIydjkuNTVjMCwxLjczLjU1LDIuNTksMi41MywyLjU5LjU4LDAsMS4yMy0uMDksMS42Ni0uMjJ2Mi4xOWMtLjQ2LjA5LTEuNDguMTgtMi4zMS4xOC0zLjQyLDAtNC41My0xLjMyLTQuNTMtNC4xNloiLz4KICAgIDxwYXRoIGQ9Ik01MC40MSw5Mi4zOWgyLjc3djIuNTloLTIuNzd2LTIuNTlaTTUwLjQ3LDk4LjQ2aDIuNjV2MTYuMjdoLTIuNjV2LTE2LjI3WiIvPgogICAgPHBhdGggZD0iTTU5LjE2LDExMC43OXYtMTAuMTRoLTIuODN2LTIuMTloMi44M3YtNS43OWgyLjY1djUuNzloNC4yMnYyLjE5aC00LjIydjkuNTVjMCwxLjczLjU1LDIuNTksMi41MywyLjU5LjU4LDAsMS4yMy0uMDksMS42Ni0uMjJ2Mi4xOWMtLjQ2LjA5LTEuNDguMTgtMi4zMS4xOC0zLjQyLDAtNC41My0xLjMyLTQuNTMtNC4xNloiLz4KICAgIDxwYXRoIGQ9Ik02OS40NSwxMTAuMnYtMTEuNzRoMi42NXYxMS4xOGMwLDIuMTYuOTIsMy4xNywyLjk5LDMuMTdzMy41Ny0xLjAyLDUuMjctMi42MnYtMTEuNzRoMi42OHYxNi4yN2gtMi42OHYtMi40M2MtMS40MiwxLjM5LTMuNDUsMi43NC02LjEsMi43NC0zLjExLDAtNC44MS0xLjc2LTQuODEtNC44NFoiLz4KICAgIDxwYXRoIGQ9Ik04OC45LDExMC43OXYtMTAuMTRoLTIuODN2LTIuMTloMi44M3YtNS43OWgyLjY1djUuNzloNC4yMnYyLjE5aC00LjIydjkuNTVjMCwxLjczLjU1LDIuNTksMi41MywyLjU5LjU4LDAsMS4yMy0uMDksMS42Ni0uMjJ2Mi4xOWMtLjQ2LjA5LTEuNDguMTgtMi4zMS4xOC0zLjQyLDAtNC41My0xLjMyLTQuNTMtNC4xNloiLz4KICAgIDxwYXRoIGQ9Ik0xMDcuODIsMTAwLjY1aC0yLjg0di0yLjE5aDIuODR2LTIuMTljMC0yLjc0LDEuNDUtNC40MSw0LjktNC40MS40NiwwLDEuMjYuMDksMS41MS4wOXYyLjE2Yy0uMjUtLjA2LS43Ny0uMDktMS4xNC0uMDktMS40OCwwLTIuNjIuNTItMi42MiwyLjI4djIuMTZoMy41N3YyLjE5aC0zLjU3djE0LjA4aC0yLjY1di0xNC4wOFoiLz4KICAgIDxwYXRoIGQ9Ik0xMTcsMTEwLjJ2LTExLjc0aDIuNjV2MTEuMThjMCwyLjE2LjkyLDMuMTcsMi45OSwzLjE3czMuNTctMS4wMiw1LjI3LTIuNjJ2LTExLjc0aDIuNjh2MTYuMjdoLTIuNjh2LTIuNDNjLTEuNDIsMS4zOS0zLjQ1LDIuNzQtNi4xLDIuNzQtMy4xMSwwLTQuODEtMS43Ni00LjgxLTQuODRaTTExOS42NSw5My44N2gyLjcxdjIuOWgtMi43MXYtMi45Wk0xMjUuMjYsOTMuODdoMi43NHYyLjloLTIuNzR2LTIuOVoiLz4KICAgIDxwYXRoIGQ9Ik0xMzQuMDQsOTguNDZoMi42NXYzLjAyaC4wNmMxLjItMS44OCwzLjExLTMuMzYsNi4yOS0zLjM2aC4zNGwtLjE4LDIuNDZjLS4wOS0uMDMtLjY4LS4wMy0uNzctLjAzLTIuNTksMC00LjUzLDEuMzYtNS43MywzLjY3djEwLjUxaC0yLjY1di0xNi4yN1oiLz4KICAgIDxwYXRoIGQ9Ik0xNTQuMDQsOTEuOTNoOC4xN2M0Ljk2LDAsNy43OSwxLjkxLDcuNzksNS43LDAsMy4xMS0xLjg4LDQuNzgtNC4yMiw1LjI3di4wNmMyLjguNTIsNC45NiwyLjIyLDQuOTYsNS41NSwwLDMuODItMi44NCw2LjIyLTcuODksNi4yMmgtOC44MXYtMjIuOFpNMTYxLjk2LDEwMS44OGMzLjQyLDAsNS4zOS0xLjIsNS4zOS0zLjgycy0xLjYzLTMuNzMtNS4zMy0zLjczaC01LjN2Ny41NWg1LjI0Wk0xNjIuNjYsMTEyLjM2YzMuNzMsMCw1LjM5LTEuNDIsNS4zOS00LjA0LDAtMi44Ny0yLjI4LTQuMS01Ljk1LTQuMWgtNS4zOXY4LjEzaDUuOTVaIi8+CiAgICA8cGF0aCBkPSJNMTczLjI3LDExMC44OGMwLTMuMywyLjgtNS42NCwxMC44OC02Ljc4di0uNzRjMC0yLjAzLTEuMDgtMy4wMi0zLjA4LTMuMDItMi40NiwwLTQuMjgsMS4wOC01Ljg4LDIuNDZsLTEuMzktMS42NmMxLjg4LTEuNzMsNC4zMS0zLjAyLDcuNTUtMy4wMiwzLjg4LDAsNS40MiwyLjAzLDUuNDIsNS40MnY3LjE4YzAsMS45Ny4xMiwzLjE3LjQ2LDQuMDFoLTIuNzFjLS4yMi0uNjgtLjM3LTEuMzItLjM3LTIuMjUtMS44MiwxLjY5LTMuODUsMi41LTYuMjksMi41LTIuOCwwLTQuNTktMS40OC00LjU5LTQuMVpNMTg0LjE0LDExMC41MXYtNC41NmMtNi4xOS45OS04LjI2LDIuNS04LjI2LDQuNTMsMCwxLjU3LDEuMDUsMi40LDIuNzQsMi40LDIuMTYsMCw0LS44OSw1LjUyLTIuMzdaIi8+CiAgICA8cGF0aCBkPSJNMTkwLjY3LDk4LjQ2aDIuNjV2My4wMmguMDZjMS4yLTEuODgsMy4xMS0zLjM2LDYuMjktMy4zNmguMzRsLS4xOCwyLjQ2Yy0uMDktLjAzLS42OC0uMDMtLjc3LS4wMy0yLjU5LDAtNC41MywxLjM2LTUuNzMsMy42N3YxMC41MWgtMi42NXYtMTYuMjdaIi8+CiAgICA8cGF0aCBkPSJNMjAzLDk4LjQ2aDIuNjV2My4wMmguMDZjMS4yLTEuODgsMy4xMS0zLjM2LDYuMjktMy4zNmguMzRsLS4xOCwyLjQ2Yy0uMDktLjAzLS42OC0uMDMtLjc3LS4wMy0yLjU5LDAtNC41MywxLjM2LTUuNzMsMy42N3YxMC41MWgtMi42NXYtMTYuMjdaIi8+CiAgICA8cGF0aCBkPSJNMjE1LjQ1LDkyLjM5aDIuNzd2Mi41OWgtMi43N3YtMi41OVpNMjE1LjUxLDk4LjQ2aDIuNjV2MTYuMjdoLTIuNjV2LTE2LjI3WiIvPgogICAgPHBhdGggZD0iTTIyMS40OSwxMDYuNmMwLTUuOTIsMy45NC04LjQ3LDcuMzYtOC40NywzLjg1LDAsNi43OCwyLjcxLDYuNzgsOC42di41NWgtMTEuNDljLjA5LDMuNjcsMi4yMiw1LjY0LDQuOSw1LjY0LDIuMzQsMCwzLjY3LS45Niw0LjktMi42NWwxLjU0LDEuMzZjLTEuNTEsMi4xNi0zLjU3LDMuNDUtNi42MiwzLjQ1LTMuODUsMC03LjM2LTIuOC03LjM2LTguNDdaTTIzMy4xLDEwNS4yMWMtLjIyLTIuOS0xLjYtNC44Ny00LjI4LTQuODctMi4xOSwwLTQuMjUsMS41MS00LjYyLDQuODdoOC45WiIvPgogICAgPHBhdGggZD0iTTIzOC44LDk4LjQ2aDIuNjV2My4wMmguMDZjMS4yLTEuODgsMy4xMS0zLjM2LDYuMjktMy4zNmguMzRsLS4xOCwyLjQ2Yy0uMDktLjAzLS42OC0uMDMtLjc3LS4wMy0yLjU5LDAtNC41MywxLjM2LTUuNzMsMy42N3YxMC41MWgtMi42NXYtMTYuMjdaIi8+CiAgICA8cGF0aCBkPSJNMjQ4Ljc2LDEwNi42YzAtNS45MiwzLjk0LTguNDcsNy4zNi04LjQ3LDMuODUsMCw2Ljc4LDIuNzEsNi43OCw4LjZ2LjU1aC0xMS40OWMuMDksMy42NywyLjIyLDUuNjQsNC45LDUuNjQsMi4zNCwwLDMuNjctLjk2LDQuOS0yLjY1bDEuNTQsMS4zNmMtMS41MSwyLjE2LTMuNTcsMy40NS02LjYyLDMuNDUtMy44NSwwLTcuMzYtMi44LTcuMzYtOC40N1pNMjYwLjM3LDEwNS4yMWMtLjIyLTIuOS0xLjYtNC44Ny00LjI4LTQuODctMi4xOSwwLTQuMjUsMS41MS00LjYyLDQuODdoOC45WiIvPgogICAgPHBhdGggZD0iTTI2Ny42NSwxMDAuNjVoLTIuODR2LTIuMTloMi44NHYtMi4xOWMwLTIuNzQsMS40NS00LjQxLDQuOS00LjQxLjQ2LDAsMS4yNi4wOSwxLjUxLjA5djIuMTZjLS4yNS0uMDYtLjc3LS4wOS0xLjE0LS4wOS0xLjQ4LDAtMi42Mi41Mi0yLjYyLDIuMjh2Mi4xNmgzLjU3djIuMTloLTMuNTd2MTQuMDhoLTIuNjV2LTE0LjA4WiIvPgogICAgPHBhdGggZD0iTTI3Ni45OCw5OC40NmgyLjY1djMuMDJoLjA2YzEuMi0xLjg4LDMuMTEtMy4zNiw2LjI5LTMuMzZoLjM0bC0uMTgsMi40NmMtLjA5LS4wMy0uNjgtLjAzLS43Ny0uMDMtMi41OSwwLTQuNTMsMS4zNi01LjczLDMuNjd2MTAuNTFoLTIuNjV2LTE2LjI3WiIvPgogICAgPHBhdGggZD0iTTI4Ni45MywxMDYuNmMwLTUuOTIsMy45NC04LjQ3LDcuMzYtOC40NywzLjg1LDAsNi43OCwyLjcxLDYuNzgsOC42di41NWgtMTEuNDljLjA5LDMuNjcsMi4yMiw1LjY0LDQuOSw1LjY0LDIuMzQsMCwzLjY3LS45Niw0LjktMi42NWwxLjU0LDEuMzZjLTEuNTEsMi4xNi0zLjU3LDMuNDUtNi42MiwzLjQ1LTMuODUsMC03LjM2LTIuOC03LjM2LTguNDdaTTI5OC41NSwxMDUuMjFjLS4yMi0yLjktMS42LTQuODctNC4yOC00Ljg3LTIuMTksMC00LjI1LDEuNTEtNC42Miw0Ljg3aDguOVoiLz4KICAgIDxwYXRoIGQ9Ik0zMDQuMzcsOTIuMzloMi43N3YyLjU5aC0yLjc3di0yLjU5Wk0zMDQuNDQsOTguNDZoMi42NXYxNi4yN2gtMi42NXYtMTYuMjdaIi8+CiAgICA8cGF0aCBkPSJNMzEwLjcyLDkxLjkzaDIuNjh2OC45N2MxLjQyLTEuMzksMy40NS0yLjc3LDYuMS0yLjc3LDMuMTEsMCw0LjgxLDEuNzksNC44MSw0Ljg3djExLjc0aC0yLjY1di0xMS4xNWMwLTIuMTYtLjkyLTMuMTctMi45OS0zLjE3LTEuOTQsMC0zLjU3LDEuMDItNS4yNywyLjYydjExLjcxaC0yLjY4di0yMi44WiIvPgogICAgPHBhdGggZD0iTTMyNy4zLDEwNi42YzAtNS45MiwzLjk0LTguNDcsNy4zNi04LjQ3LDMuODUsMCw2Ljc4LDIuNzEsNi43OCw4LjZ2LjU1aC0xMS40OWMuMDksMy42NywyLjIyLDUuNjQsNC45LDUuNjQsMi4zNCwwLDMuNjctLjk2LDQuOS0yLjY1bDEuNTQsMS4zNmMtMS41MSwyLjE2LTMuNTcsMy40NS02LjYyLDMuNDUtMy44NSwwLTcuMzYtMi44LTcuMzYtOC40N1pNMzM4LjkyLDEwNS4yMWMtLjIyLTIuOS0xLjYtNC44Ny00LjI4LTQuODctMi4xOSwwLTQuMjUsMS41MS00LjYyLDQuODdoOC45WiIvPgogICAgPHBhdGggZD0iTTM0NC43NCw5Mi4zOWgyLjc3djIuNTloLTIuNzd2LTIuNTlaTTM0NC44LDk4LjQ2aDIuNjV2MTYuMjdoLTIuNjV2LTE2LjI3WiIvPgogICAgPHBhdGggZD0iTTM1My40OSwxMTAuNzl2LTEwLjE0aC0yLjgzdi0yLjE5aDIuODN2LTUuNzloMi42NXY1Ljc5aDQuMjJ2Mi4xOWgtNC4yMnY5LjU1YzAsMS43My41NSwyLjU5LDIuNTMsMi41OS41OCwwLDEuMjMtLjA5LDEuNjYtLjIydjIuMTljLS40Ni4wOS0xLjQ4LjE4LTIuMzEuMTgtMy40MiwwLTQuNTMtMS4zMi00LjUzLTQuMTZaIi8+CiAgPC9nPgogIDxnPgogICAgPHBhdGggZD0iTTIwMy44MiwxLjdoOS4wMXY4LjQxaC05LjAxVjEuN1pNMjA0LjAyLDIxLjQzaDguNjF2NTIuODhoLTguNjFWMjEuNDNaIi8+CiAgICA8cGF0aCBkPSJNMjMyLjU2LDI4LjU0aC05LjIxdi03LjExaDkuMjF2LTcuMTFDMjMyLjU2LDUuNDEsMjM3LjI3LDAsMjQ4LjQ4LDAsMjQ5Ljk5LDAsMjUyLjU5LjMsMjUzLjM5LjN2Ny4wMWMtLjgtLjItMi41LS4zLTMuNzEtLjMtNC44MSwwLTguNTEsMS43LTguNTEsNy40MXY3LjAxaDExLjYydjcuMTFoLTExLjYydjQ1Ljc3aC04LjYxVjI4LjU0WiIvPgogICAgPHBhdGggZD0iTTI3My41Miw2Ny41djYuODFoLTguNjFWLjJoOC42MXYyOC42NGM0LjAxLTQuNTEsOS41MS04LjUxLDE3LjQzLTguNTEsMTIuMTIsMCwyMS41Myw5LjAxLDIxLjUzLDI3LjQ0cy05LjUxLDI3LjM0LTIyLjQzLDI3LjM0Yy02LjUxLDAtMTIuMDItMi45LTE2LjUyLTcuNjFaTTMwMy44Niw0Ny44N2MwLTEzLjUyLTYuNDEtMjAuMTMtMTQuOTItMjAuMTMtNi4xMSwwLTExLjAyLDMuMy0xNS40Miw4LjExdjI0LjI0YzQuNjEsNS4yMSw5LjcxLDguMDEsMTUuMzIsOC4wMSw5LjIxLDAsMTUuMDItNi4yMSwxNS4wMi0yMC4yM1oiLz4KICAgIDxwYXRoIGQ9Ik0zMTYuNjgsNjEuNzljMC0xMC43Miw5LjExLTE4LjMzLDM1LjM1LTIyLjAzdi0yLjRjMC02LjYxLTMuNTEtOS44MS0xMC4wMi05LjgxLTguMDEsMC0xMy45MiwzLjUxLTE5LjEzLDguMDFsLTQuNTEtNS40MWM2LjExLTUuNjEsMTQuMDItOS44MSwyNC41NC05LjgxLDEyLjYyLDAsMTcuNjMsNi42MSwxNy42MywxNy42M3YyMy4zNGMwLDYuNDEuNCwxMC4zMiwxLjUsMTMuMDJoLTguODFjLS43LTIuMi0xLjItNC4zMS0xLjItNy4zMS01LjkxLDUuNTEtMTIuNTIsOC4xMS0yMC40Myw4LjExLTkuMTEsMC0xNC45Mi00LjgxLTE0LjkyLTEzLjMyWk0zNTIuMDMsNjAuNTl2LTE0LjgyYy0yMC4xMywzLjItMjYuODQsOC4xMS0yNi44NCwxNC43MiwwLDUuMTEsMy40MSw3LjgxLDguOTEsNy44MSw3LjAxLDAsMTMuMDItMi45LDE3LjkzLTcuNzFaIi8+CiAgPC9nPgogIDxyZWN0IHg9IjU2LjYiIHk9Ii00My42NyIgd2lkdGg9IjguNjEiIGhlaWdodD0iMTIxLjUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc3Ljk5IC00My44Mykgcm90YXRlKDkwKSIvPgogIDxyZWN0IGNsYXNzPSJzdDEiIHg9IjEyMS4xOSIgeT0iLTE3LjIxIiB3aWR0aD0iOC42MSIgaGVpZ2h0PSIxMjEuNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTY5LjA0IC04MS45NSkgcm90YXRlKDkwKSIvPgogIDxyZWN0IGNsYXNzPSJzdDAiIHg9Ijc0LjAxIiB5PSI5LjI2IiB3aWR0aD0iOC42MSIgaGVpZ2h0PSIxMjEuNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQ4LjMzIC04LjMyKSByb3RhdGUoOTApIi8+Cjwvc3ZnPg==" alt="IFBA Institut für Barrierefreiheit" width="96" height="31"><span class="trenn"></span><b>Kunden-Assistent</b><span class="ziel"> · Entwurf</span></span>
     <span class="pille"><i></i>Demo mit Beispieldaten</span>
   </div>
 </div>
@@ -269,7 +279,7 @@ footer b{color:var(--ink);font-weight:600}
       </div>
       <div class="chatkopf">
         <svg class="zurueck" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
-        <div class="avatar">IFBA</div>
+        <div class="avatar"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE4MyAtNjIgMjAwIDIwMCI+PHJlY3QgeD0iMTgzIiB5PSItNjIiIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTIwMy44MiwxLjdoOS4wMXY4LjQxaC05LjAxVjEuN1pNMjA0LjAyLDIxLjQzaDguNjF2NTIuODhoLTguNjFWMjEuNDNaIi8+PHBhdGggZD0iTTIzMi41NiwyOC41NGgtOS4yMXYtNy4xMWg5LjIxdi03LjExQzIzMi41Niw1LjQxLDIzNy4yNywwLDI0OC40OCwwLDI0OS45OSwwLDI1Mi41OS4zLDI1My4zOS4zdjcuMDFjLS44LS4yLTIuNS0uMy0zLjcxLS4zLTQuODEsMC04LjUxLDEuNy04LjUxLDcuNDF2Ny4wMWgxMS42MnY3LjExaC0xMS42MnY0NS43N2gtOC42MVYyOC41NFoiLz48cGF0aCBkPSJNMjczLjUyLDY3LjV2Ni44MWgtOC42MVYuMmg4LjYxdjI4LjY0YzQuMDEtNC41MSw5LjUxLTguNTEsMTcuNDMtOC41MSwxMi4xMiwwLDIxLjUzLDkuMDEsMjEuNTMsMjcuNDRzLTkuNTEsMjcuMzQtMjIuNDMsMjcuMzRjLTYuNTEsMC0xMi4wMi0yLjktMTYuNTItNy42MVpNMzAzLjg2LDQ3Ljg3YzAtMTMuNTItNi40MS0yMC4xMy0xNC45Mi0yMC4xMy02LjExLDAtMTEuMDIsMy4zLTE1LjQyLDguMTF2MjQuMjRjNC42MSw1LjIxLDkuNzEsOC4wMSwxNS4zMiw4LjAxLDkuMjEsMCwxNS4wMi02LjIxLDE1LjAyLTIwLjIzWiIvPjxwYXRoIGQ9Ik0zMTYuNjgsNjEuNzljMC0xMC43Miw5LjExLTE4LjMzLDM1LjM1LTIyLjAzdi0yLjRjMC02LjYxLTMuNTEtOS44MS0xMC4wMi05LjgxLTguMDEsMC0xMy45MiwzLjUxLTE5LjEzLDguMDFsLTQuNTEtNS40MWM2LjExLTUuNjEsMTQuMDItOS44MSwyNC41NC05LjgxLDEyLjYyLDAsMTcuNjMsNi42MSwxNy42MywxNy42M3YyMy4zNGMwLDYuNDEuNCwxMC4zMiwxLjUsMTMuMDJoLTguODFjLS43LTIuMi0xLjItNC4zMS0xLjItNy4zMS01LjkxLDUuNTEtMTIuNTIsOC4xMS0yMC40Myw4LjExLTkuMTEsMC0xNC45Mi00LjgxLTE0LjkyLTEzLjMyWk0zNTIuMDMsNjAuNTl2LTE0LjgyYy0yMC4xMywzLjItMjYuODQsOC4xMS0yNi44NCwxNC43MiwwLDUuMTEsMy40MSw3LjgxLDguOTEsNy44MSw3LjAxLDAsMTMuMDItMi45LDE3LjkzLTcuNzFaIi8+PC9zdmc+" alt="IFBA"></div>
         <div class="name"><b>IFBA Kundenservice</b><small>Unternehmenskonto</small></div>
         <div class="icons">
           <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>
@@ -306,63 +316,16 @@ footer b{color:var(--ink);font-weight:600}
       </dl>
       <a class="knopf" href="#" onclick="return false"><svg><use href="#i-tel"/></svg>Frau Schulte anrufen</a>
     </div>
+    <ul class="fakten">
+      <li><b>Liest nur</b> Status, Termine und Kostenvoranschlag aus dem Portal</li>
+      <li><b>Schreibt nur</b> die Übergabe an den Closer</li>
+      <li><b>Läuft in der EU</b> mit Vertrag zur Auftragsverarbeitung, keine Kundendaten zum Training</li>
+    </ul>
   </aside>
 </main>
 
-<section class="abschnitt">
-  <div class="wrap">
-    <div class="kopf">
-      <h2>So ist es aufgebaut</h2>
-      <p>Der Assistent liest nur, was er für die Antwort braucht. Schreiben darf er genau eine Sache: die Übergabe an den Closer.</p>
-    </div>
-    <div class="fluss">
-      <div class="knoten"><div class="nr">01</div><h3>WhatsApp</h3><p>Offizielle Business Plattform. Kunde schreibt, Nachricht kommt per Webhook.</p></div>
-      <div class="knoten"><div class="nr">02</div><h3>Assistent-Server</h3><p>In der EU. Erkennt den Kunden, prüft Regeln, protokolliert jeden Schritt.</p></div>
-      <div class="knoten hervor"><div class="nr">03</div><h3>Claude</h3><p>Versteht die Frage und ruft nur freigegebene Werkzeuge auf.</p></div>
-      <div class="knoten"><div class="nr">04</div><h3>IFBA-Portal</h3><p>Nur Lesezugriff auf Status, Termine und Kostenvoranschlag.</p></div>
-    </div>
-    <div class="werkzeuge">Werkzeuge: <code>fall_status</code><code>termine</code><code>kostenvoranschlag</code><code>an_closer_uebergeben</code></div>
-    <div class="abzweig"><svg><use href="#i-weiter"/></svg><span><b>Abzweig zum Closer:</b> Pflegegrad, Gesundheit, Beschwerden und alles ohne gesicherte Antwort gehen mit Zusammenfassung ins Portal.</span></div>
-  </div>
-</section>
 
-<section class="abschnitt">
-  <div class="wrap">
-    <div class="kopf">
-      <h2>Was er macht und was nicht</h2>
-    </div>
-    <div class="karten">
-      <div class="karte">
-        <div class="ico"><svg><use href="#i-chat"/></svg></div>
-        <h3>Beantwortet</h3>
-        <ul><li>Stand des Antrags bei der Kasse</li><li>Termin und Vorbereitung</li><li>Kosten laut Kostenvoranschlag</li></ul>
-      </div>
-      <div class="karte">
-        <div class="ico"><svg><use href="#i-weiter"/></svg></div>
-        <h3>Gibt weiter</h3>
-        <ul><li>Pflegegrad und Gesundheit</li><li>Beschwerden, Terminänderungen</li><li>Neue Bedarfe, also neue Aufträge</li></ul>
-      </div>
-      <div class="karte">
-        <div class="ico"><svg><use href="#i-schild"/></svg></div>
-        <h3>Schützt</h3>
-        <ul><li>Server und KI in der EU</li><li>Vertrag zur Auftragsverarbeitung</li><li>Kundendaten nicht zum Training</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="abschnitt">
-  <div class="wrap">
-    <div class="kopf">
-      <h2>Wie man starten könnte</h2>
-    </div>
-    <div class="pilot">
-      <div><h3>Ein Gebiet</h3><p>Pilot mit einem Closer und seinen laufenden Fällen.</p></div>
-      <div><h3>Zwei Wochen messen</h3><p>Anteil selbst beantworteter Fragen, Übergaben, Rückmeldung des Closers.</p></div>
-      <div><h3>Ausrollen</h3><p>Auf alle Gebiete, mit den Regeln aus dem Pilot.</p></div>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
